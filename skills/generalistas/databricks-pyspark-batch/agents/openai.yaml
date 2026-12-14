@@ -1,0 +1,4 @@
+interface:
+  display_name: "Databricks PySpark Batch"
+  short_description: "Python e PySpark batch: desempenho, Delta e testes"
+  default_prompt: "Use $databricks-pyspark-batch para revisar esta carga batch, seus custos e sua idempotencia."

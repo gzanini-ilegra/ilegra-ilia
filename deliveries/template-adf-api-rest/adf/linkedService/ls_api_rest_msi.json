@@ -1,0 +1,25 @@
+{
+  "name": "ls_api_rest_msi",
+  "properties": {
+    "type": "RestService",
+    "parameters": {
+      "base_url": {
+        "type": "String"
+      },
+      "aad_resource_id": {
+        "type": "String"
+      }
+    },
+    "annotations": [
+      "template_api_rest",
+      "auth=identidade_gerenciada",
+      "variante_opcional"
+    ],
+    "typeProperties": {
+      "url": "@{linkedService().base_url}",
+      "enableServerCertificateValidation": true,
+      "authenticationType": "ManagedServiceIdentity",
+      "aadResourceId": "@{linkedService().aad_resource_id}"
+    }
+  }
+}

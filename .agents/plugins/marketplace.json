@@ -1,0 +1,32 @@
+{
+  "name": "ilia-local",
+  "interface": {
+    "displayName": "ILIA local"
+  },
+  "plugins": [
+    {
+      "name": "ilia",
+      "source": {
+        "source": "local",
+        "path": "./dist/ilia"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "ilia-azure-extras",
+      "source": {
+        "source": "local",
+        "path": "./dist/ilia-azure-extras"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "ls_api_rest_anonimo",
+  "properties": {
+    "type": "RestService",
+    "parameters": {
+      "base_url": {
+        "type": "String"
+      }
+    },
+    "annotations": [
+      "template_api_rest",
+      "auth=anonima_ou_header_adicional"
+    ],
+    "typeProperties": {
+      "url": "@{linkedService().base_url}",
+      "enableServerCertificateValidation": true,
+      "authenticationType": "Anonymous"
+    }
+  }
+}

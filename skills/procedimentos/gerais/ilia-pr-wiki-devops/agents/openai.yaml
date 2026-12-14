@@ -1,0 +1,4 @@
+interface:
+  display_name: "Preparar PR e Wiki no Azure DevOps"
+  short_description: "Prepare entrega em Git/Azure Repos: PR simples, evidências e."
+  default_prompt: "Use $ilia-pr-wiki-devops para preparar pr e wiki no azure devops."

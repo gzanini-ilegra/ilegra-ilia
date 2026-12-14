@@ -1,0 +1,21 @@
+{
+  "version": "0.5.0",
+  "installed": true,
+  "enabled": true,
+  "skills": 40,
+  "classifications": {
+    "official_technical": 24,
+    "third_party_method": 1,
+    "general_procedures": 9,
+    "tke_procedures": 5,
+    "coordination": 1
+  },
+  "revised_roles": 6,
+  "upstream_files_verified": 204,
+  "tests": "25 local package tests; 9 new skills passed bundled skill-creator quick validation",
+  "behavioral_evaluation": "3 independent synthetic read-only scenarios; no live cloud/DevOps operations",
+  "cloud_operations_executed": false,
+  "live_pr_or_wiki_created": false,
+  "global_skills_installed": false,
+  "note": "Token savings are not measured or guaranteed; parallelism can cost more than a single agent."
+}

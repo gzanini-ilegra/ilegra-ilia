@@ -1,0 +1,164 @@
+{
+  "versao_config": "1.0",
+  "sistema": "esales",
+  "base_url": "https://rules-editor.br.tkelevator.com/api/negocio",
+  "autenticacao": {
+    "tipo": "token_login",
+    "key_vault_url": "https://tkebula-kv-dataanalytics.vault.azure.net",
+    "segredo_nome": "",
+    "cabecalho_nome": "Authorization",
+    "cabecalho_prefixo": "Bearer ",
+    "token_login": {
+      "url": "https://esales-api.br.tkelevator.com/authenticator/api/v1/oauth/login",
+      "corpo_modelo": "{\"username\":\"{usuario}\",\"password\":\"{senha}\",\"client-id\":\"{cliente}\",\"language\":\"pt-BR\"}",
+      "segredos": [
+        {
+          "placeholder": "usuario",
+          "segredo_nome": "esales-api-prd-usr"
+        },
+        {
+          "placeholder": "senha",
+          "segredo_nome": "esales-api-prd-pwd"
+        },
+        {
+          "placeholder": "cliente",
+          "segredo_nome": "esales-api-prd-cli"
+        }
+      ],
+      "campo_token": "access_token"
+    }
+  },
+  "landing": {
+    "container": "01-landing",
+    "raiz": "teste_template_api_rest",
+    "padrao_arquivo_json": "arrayOfObjects"
+  },
+  "paralelismo": {
+    "modo": "sequencial"
+  },
+  "endpoints": [
+    {
+      "nome": "propostas_criadas",
+      "ativo": true,
+      "caminho_relativo": "/propostas?dataInicial={janela_inicio}&dataFinal={janela_fim}&operacao=C",
+      "metodo": "GET",
+      "corpo_requisicao": "",
+      "cabecalhos": {},
+      "paginacao": {
+        "tipo": "sem_paginacao"
+      },
+      "limites": {
+        "intervalo_requisicoes": "00:00:00",
+        "timeout_requisicao": "00:01:40",
+        "max_requisicoes": 1,
+        "itens_por_pagina": 1,
+        "rowscopied_representa": "itens"
+      },
+      "validacao": {
+        "exigir_resposta": false,
+        "metrica": "dataWritten",
+        "minimo": 0
+      },
+      "staging": {
+        "executar": false,
+        "notebook_path": "/nao_usado_no_teste"
+      },
+      "post_idempotente": false,
+      "detalhe": {
+        "ativo": true,
+        "base_url": "",
+        "caminho_relativo": "/{id}/propostaCompleta",
+        "caminho_lista": "",
+        "campo_id": "uuid",
+        "cabecalhos": {},
+        "tamanho_lote": 200,
+        "max_itens": 5000,
+        "paralelismo": "paralelo_medio",
+        "timeout_requisicao": "00:01:40",
+        "intervalo_requisicoes": "00:00:00"
+      }
+    },
+    {
+      "nome": "propostas_atualizadas",
+      "ativo": true,
+      "caminho_relativo": "/propostas?dataInicial={janela_inicio}&dataFinal={janela_fim}&operacao=U",
+      "metodo": "GET",
+      "corpo_requisicao": "",
+      "cabecalhos": {},
+      "paginacao": {
+        "tipo": "sem_paginacao"
+      },
+      "limites": {
+        "intervalo_requisicoes": "00:00:00",
+        "timeout_requisicao": "00:01:40",
+        "max_requisicoes": 1,
+        "itens_por_pagina": 1,
+        "rowscopied_representa": "itens"
+      },
+      "validacao": {
+        "exigir_resposta": false,
+        "metrica": "dataWritten",
+        "minimo": 0
+      },
+      "staging": {
+        "executar": false,
+        "notebook_path": "/nao_usado_no_teste"
+      },
+      "post_idempotente": false,
+      "detalhe": {
+        "ativo": true,
+        "base_url": "",
+        "caminho_relativo": "/{id}/propostaCompleta",
+        "caminho_lista": "",
+        "campo_id": "uuid",
+        "cabecalhos": {},
+        "tamanho_lote": 200,
+        "max_itens": 5000,
+        "paralelismo": "paralelo_medio",
+        "timeout_requisicao": "00:01:40",
+        "intervalo_requisicoes": "00:00:00"
+      }
+    },
+    {
+      "nome": "propostas_excluidas",
+      "ativo": true,
+      "caminho_relativo": "/propostas?dataInicial={janela_inicio}&dataFinal={janela_fim}&operacao=D",
+      "metodo": "GET",
+      "corpo_requisicao": "",
+      "cabecalhos": {},
+      "paginacao": {
+        "tipo": "sem_paginacao"
+      },
+      "limites": {
+        "intervalo_requisicoes": "00:00:00",
+        "timeout_requisicao": "00:01:40",
+        "max_requisicoes": 1,
+        "itens_por_pagina": 1,
+        "rowscopied_representa": "itens"
+      },
+      "validacao": {
+        "exigir_resposta": false,
+        "metrica": "dataWritten",
+        "minimo": 0
+      },
+      "staging": {
+        "executar": false,
+        "notebook_path": "/nao_usado_no_teste"
+      },
+      "post_idempotente": false,
+      "detalhe": {
+        "ativo": false,
+        "base_url": "",
+        "caminho_relativo": "",
+        "caminho_lista": "",
+        "campo_id": "",
+        "cabecalhos": {},
+        "tamanho_lote": 1,
+        "max_itens": 0,
+        "paralelismo": "sequencial",
+        "timeout_requisicao": "00:01:40",
+        "intervalo_requisicoes": "00:00:00"
+      }
+    }
+  ]
+}

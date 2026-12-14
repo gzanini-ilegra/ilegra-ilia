@@ -1,0 +1,15 @@
+{
+  "version": "0.4.0",
+  "installed": true,
+  "enabled": true,
+  "skill_count": 30,
+  "controls": [
+    "cross-cutting policy",
+    "Azure authentication preflight",
+    "heuristic distribution scan"
+  ],
+  "tests": "23 local tests with mocked network/CLI and synthetic credential values",
+  "live_authentication_tested": false,
+  "popup_visual_validation": false,
+  "cloud_operations_executed": false
+}

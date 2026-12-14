@@ -1,0 +1,69 @@
+{
+  "description": "Hooks do ILIA: roteador de habilidades por assunto e travas de habilidade antes de artefatos e de operações de branch, bloqueio de leitura de dados das fontes e confirmação de alteração/exclusão fora dos recursos da tarefa.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/skill_router.py\" --plugin",
+            "timeout": 10,
+            "statusMessage": "Indicando habilidades do assunto"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/require_skills.py\" --plugin",
+            "timeout": 15,
+            "statusMessage": "Conferindo habilidades do recurso"
+          },
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/guard_git.py\" --plugin",
+            "timeout": 10,
+            "statusMessage": "Conferindo branch a partir da main"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/guard_git.py\" --plugin",
+            "timeout": 10,
+            "statusMessage": "Conferindo habilidade de Git"
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Grep|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/guard_data_access.py\" --plugin",
+            "timeout": 10,
+            "statusMessage": "Conferindo acesso a dados"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/guard_destructive.py\" --plugin",
+            "timeout": 10,
+            "statusMessage": "Conferindo escopo de escrita da tarefa"
+          }
+        ]
+      }
+    ]
+  }
+}

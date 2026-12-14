@@ -1,0 +1,4 @@
+interface:
+  display_name: "Planejar sprint e dependências"
+  short_description: "Prepare planejamento de sprint a partir de backlog e capacida."
+  default_prompt: "Use $ilia-planejar-sprint para planejar sprint e dependências."

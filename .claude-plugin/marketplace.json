@@ -1,0 +1,22 @@
+{
+  "name": "ilia-local",
+  "owner": {
+    "name": "Projeto ILIA"
+  },
+  "plugins": [
+    {
+      "name": "ilia",
+      "description": "Habilidades oficiais Azure, Databricks e Synapse com contextos TKE separados.",
+      "version": "0.7.2",
+      "source": "./dist/ilia",
+      "category": "development"
+    },
+    {
+      "name": "ilia-azure-extras",
+      "description": "Opcional: habilidades oficiais Azure auxiliares (Functions, Logic Apps, Key Vault, Monitor, Pipelines, RBAC, Private Link, VNet, Files).",
+      "version": "0.7.2",
+      "source": "./dist/ilia-azure-extras",
+      "category": "development"
+    }
+  ]
+}

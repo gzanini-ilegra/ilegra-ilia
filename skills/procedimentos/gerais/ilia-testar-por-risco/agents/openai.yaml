@@ -1,0 +1,4 @@
+interface:
+  display_name: "Escolher testes por risco e contrato"
+  short_description: "Escolha testes e TDD conforme comportamento, contrato e risco."
+  default_prompt: "Use $ilia-testar-por-risco para escolher testes por risco e contrato."

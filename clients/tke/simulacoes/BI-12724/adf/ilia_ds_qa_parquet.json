@@ -1,0 +1,21 @@
+{
+  "name": "ilia_ds_qa_parquet",
+  "properties": {
+    "description": "ILIA POC (simulação BI-12724). Parquet parametrizado no lake de QA (QA_Data_Lake / datalakeqa01). Não existe ADLS_Parquet para QA.",
+    "linkedServiceName": { "referenceName": "QA_Data_Lake", "type": "LinkedServiceReference" },
+    "parameters": { "Container": { "type": "string" }, "Path": { "type": "string" }, "Filename": { "type": "string" } },
+    "folder": { "name": "ilia" },
+    "annotations": ["ilia-poc"],
+    "type": "Parquet",
+    "typeProperties": {
+      "location": {
+        "type": "AzureBlobFSLocation",
+        "fileName": { "value": "@dataset().Filename", "type": "Expression" },
+        "folderPath": { "value": "@dataset().Path", "type": "Expression" },
+        "fileSystem": { "value": "@dataset().Container", "type": "Expression" }
+      },
+      "compressionCodec": "snappy"
+    },
+    "schema": []
+  }
+}

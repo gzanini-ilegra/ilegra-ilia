@@ -1,0 +1,246 @@
+{
+  "name": "pl_api_rest_detalhe",
+  "properties": {
+    "description": "Le a lista gravada na landing pelo endpoint e busca o detalhe de cada id em lotes; cada lote roda em pl_api_rest_detalhe_lote, que renova o token.",
+    "folder": {
+      "name": "Templates/API REST"
+    },
+    "annotations": [
+      "template_api_rest"
+    ],
+    "parameters": {
+      "config": {
+        "type": "Object"
+      },
+      "endpoint": {
+        "type": "Object"
+      },
+      "run_id": {
+        "type": "String"
+      },
+      "container_landing": {
+        "type": "String"
+      },
+      "diretorio_landing": {
+        "type": "String"
+      },
+      "arquivo_landing": {
+        "type": "String"
+      }
+    },
+    "variables": {
+      "ids": {
+        "type": "Array",
+        "defaultValue": []
+      }
+    },
+    "activities": [
+      {
+        "name": "ler_lista_ids",
+        "type": "Lookup",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.00:30:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 60,
+          "secureInput": false,
+          "secureOutput": true
+        },
+        "typeProperties": {
+          "source": {
+            "type": "JsonSource",
+            "storeSettings": {
+              "type": "AzureBlobFSReadSettings",
+              "recursive": false,
+              "enablePartitionDiscovery": false
+            },
+            "formatSettings": {
+              "type": "JsonReadSettings"
+            }
+          },
+          "dataset": {
+            "referenceName": "ADLS_JSON",
+            "type": "DatasetReference",
+            "parameters": {
+              "Container": "@pipeline().parameters.container_landing",
+              "Folder": "@pipeline().parameters.diretorio_landing",
+              "File": "@pipeline().parameters.arquivo_landing",
+              "Encoding": "UTF-8"
+            }
+          },
+          "firstRowOnly": false
+        }
+      },
+      {
+        "name": "falha_ler_lista_ids",
+        "type": "Fail",
+        "dependsOn": [
+          {
+            "activity": "ler_lista_ids",
+            "dependencyConditions": [
+              "Failed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "message": {
+            "value": "@concat('Etapa ler_lista_ids falhou. sistema=', pipeline().parameters.config.sistema, ' endpoint=', pipeline().parameters.endpoint.nome, ' RunId=', pipeline().parameters.run_id)",
+            "type": "Expression"
+          },
+          "errorCode": "api_rest_lista_ids_falhou"
+        }
+      },
+      {
+        "name": "verificar_limite_lookup",
+        "type": "IfCondition",
+        "dependsOn": [
+          {
+            "activity": "ler_lista_ids",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "expression": {
+            "value": "@and(empty(pipeline().parameters.endpoint.detalhe.caminho_lista), greaterOrEquals(activity('ler_lista_ids').output.count, 5000))",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "name": "falha_limite_lookup",
+              "type": "Fail",
+              "dependsOn": [],
+              "typeProperties": {
+                "message": {
+                  "value": "@concat('Etapa verificar_limite_lookup falhou. sistema=', pipeline().parameters.config.sistema, ' endpoint=', pipeline().parameters.endpoint.nome, ' motivo=lookup_atingiu_5000_linhas RunId=', pipeline().parameters.run_id)",
+                  "type": "Expression"
+                },
+                "errorCode": "api_rest_lista_truncada"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "guardar_ids",
+        "type": "SetVariable",
+        "dependsOn": [
+          {
+            "activity": "verificar_limite_lookup",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "variableName": "ids",
+          "value": {
+            "value": "@if(empty(pipeline().parameters.endpoint.detalhe.caminho_lista), activity('ler_lista_ids').output.value, coalesce(first(activity('ler_lista_ids').output.value)?[pipeline().parameters.endpoint.detalhe.caminho_lista], createArray()))",
+            "type": "Expression"
+          }
+        }
+      },
+      {
+        "name": "verificar_max_itens",
+        "type": "IfCondition",
+        "dependsOn": [
+          {
+            "activity": "guardar_ids",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "expression": {
+            "value": "@greater(length(variables('ids')), pipeline().parameters.endpoint.detalhe.max_itens)",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "name": "falha_max_itens",
+              "type": "Fail",
+              "dependsOn": [],
+              "typeProperties": {
+                "message": {
+                  "value": "@concat('Etapa verificar_max_itens falhou. sistema=', pipeline().parameters.config.sistema, ' endpoint=', pipeline().parameters.endpoint.nome, ' motivo=ids_acima_de_detalhe.max_itens RunId=', pipeline().parameters.run_id)",
+                  "type": "Expression"
+                },
+                "errorCode": "api_rest_detalhe_acima_do_maximo"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "percorrer_lotes",
+        "type": "ForEach",
+        "dependsOn": [
+          {
+            "activity": "verificar_max_itens",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "isSequential": true,
+          "items": {
+            "value": "@range(0, div(add(length(variables('ids')), sub(pipeline().parameters.endpoint.detalhe.tamanho_lote, 1)), pipeline().parameters.endpoint.detalhe.tamanho_lote))",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "name": "executar_lote",
+              "type": "ExecutePipeline",
+              "dependsOn": [],
+              "policy": {
+                "secureInput": false
+              },
+              "typeProperties": {
+                "pipeline": {
+                  "referenceName": "pl_api_rest_detalhe_lote",
+                  "type": "PipelineReference"
+                },
+                "waitOnCompletion": true,
+                "parameters": {
+                  "config": "@pipeline().parameters.config",
+                  "endpoint": "@pipeline().parameters.endpoint",
+                  "run_id": "@pipeline().parameters.run_id",
+                  "itens": "@take(skip(variables('ids'), mul(item(), pipeline().parameters.endpoint.detalhe.tamanho_lote)), pipeline().parameters.endpoint.detalhe.tamanho_lote)",
+                  "lote": "@item()",
+                  "container_landing": "@pipeline().parameters.container_landing",
+                  "diretorio_detalhe": "@concat(pipeline().parameters.diretorio_landing, '/detalhe')"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "falha_lotes",
+        "type": "Fail",
+        "dependsOn": [
+          {
+            "activity": "percorrer_lotes",
+            "dependencyConditions": [
+              "Failed"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "message": {
+            "value": "@concat('Etapa percorrer_lotes falhou. sistema=', pipeline().parameters.config.sistema, ' endpoint=', pipeline().parameters.endpoint.nome, ' RunId=', pipeline().parameters.run_id)",
+            "type": "Expression"
+          },
+          "errorCode": "api_rest_detalhe_falhou"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Synapse Serverless SQL"
+  short_description: "Views e external tables sobre Delta e Parquet no serverless"
+  default_prompt: "Use $synapse-serverless-sql para escrever ou revisar esta view de consumo, seus tipos, acesso e custo."

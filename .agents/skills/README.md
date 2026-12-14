@@ -1,0 +1,1 @@
+As habilidades são distribuídas pelo plugin ILIA: a fonte está em `skills/generalistas`, `skills/procedimentos/tke` e `skills/coordenacao`. Contexto é mantido em `clients/tke`. Esta pasta não contém cópias concorrentes. O instalador gera a distribuição em `dist/ilia`.

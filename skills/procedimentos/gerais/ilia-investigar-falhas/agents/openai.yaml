@@ -1,0 +1,4 @@
+interface:
+  display_name: "Investigar falhas com evidências"
+  short_description: "Investigue bugs, erros de CI, pipelines ou notebooks por repr."
+  default_prompt: "Use $ilia-investigar-falhas para investigar falhas com evidências."

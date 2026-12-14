@@ -1,0 +1,14 @@
+{
+  "name": "ilia",
+  "version": "0.7.2",
+  "description": "Habilidades oficiais Azure, Databricks e Synapse com contextos TKE separados.",
+  "author": {
+    "name": "Projeto ILIA"
+  },
+  "keywords": [
+    "azure",
+    "databricks",
+    "data-engineering",
+    "tke"
+  ]
+}

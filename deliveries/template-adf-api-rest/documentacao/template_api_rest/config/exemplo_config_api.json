@@ -1,0 +1,257 @@
+{
+  "exemplo": true,
+  "versao_config": "1.0",
+  "sistema": "sistema_exemplo",
+  "base_url": "https://api.exemplo.invalid",
+  "autenticacao": {
+    "tipo": "header_key_vault",
+    "key_vault_url": "https://<COFRE_DO_AMBIENTE>.vault.azure.net",
+    "segredo_nome": "<NOME_DO_SEGREDO_DA_API>",
+    "cabecalho_nome": "Authorization",
+    "cabecalho_prefixo": "Bearer ",
+    "token_login": {
+      "url": "",
+      "corpo_modelo": "",
+      "segredos": [],
+      "campo_token": ""
+    }
+  },
+  "landing": {
+    "container": "01-landing",
+    "raiz": "api_rest",
+    "padrao_arquivo_json": "setOfObjects"
+  },
+  "paralelismo": {
+    "modo": "paralelo_baixo"
+  },
+  "endpoints": [
+    {
+      "nome": "pedidos",
+      "ativo": true,
+      "caminho_relativo": "/v1/pedidos?atualizado_de={janela_inicio}&atualizado_ate={janela_fim}&limite={limite}&deslocamento={offset}",
+      "metodo": "GET",
+      "corpo_requisicao": "",
+      "cabecalhos": {
+        "X-Cliente": "exemplo"
+      },
+      "paginacao": {
+        "tipo": "offset_limit",
+        "offset_inicial": 0,
+        "condicao_fim": {
+          "caminho": "$.itens",
+          "operador": "Empty"
+        }
+      },
+      "limites": {
+        "intervalo_requisicoes": "00:00:01",
+        "timeout_requisicao": "00:01:40",
+        "max_requisicoes": 2000,
+        "itens_por_pagina": 500,
+        "rowscopied_representa": "paginas"
+      },
+      "validacao": {
+        "metrica": "dataWritten",
+        "minimo": 1,
+        "exigir_resposta": false
+      },
+      "staging": {
+        "executar": true,
+        "notebook_path": "/<CAMINHO_DO_NOTEBOOK_STAGING_PEDIDOS>"
+      },
+      "post_idempotente": false,
+      "detalhe": {
+        "ativo": true,
+        "base_url": "",
+        "caminho_relativo": "/v1/pedidos/{id}",
+        "caminho_lista": "itens",
+        "campo_id": "id",
+        "cabecalhos": {},
+        "tamanho_lote": 200,
+        "max_itens": 20000,
+        "paralelismo": "paralelo_baixo",
+        "timeout_requisicao": "00:01:00",
+        "intervalo_requisicoes": "00:00:00"
+      }
+    },
+    {
+      "nome": "clientes",
+      "ativo": true,
+      "caminho_relativo": "/v1/clientes?alterado_desde={janela_inicio}",
+      "metodo": "GET",
+      "corpo_requisicao": "",
+      "cabecalhos": {},
+      "paginacao": {
+        "tipo": "next_link_corpo",
+        "campo_proximo": "$.paginacao.proxima",
+        "condicao_fim": {
+          "caminho": "$.paginacao.ultima",
+          "operador": "Const:true"
+        }
+      },
+      "limites": {
+        "intervalo_requisicoes": "00:00:02",
+        "timeout_requisicao": "00:01:40",
+        "max_requisicoes": 500,
+        "itens_por_pagina": 100,
+        "rowscopied_representa": "paginas"
+      },
+      "validacao": {
+        "metrica": "dataWritten",
+        "minimo": 1,
+        "exigir_resposta": true
+      },
+      "staging": {
+        "executar": true,
+        "notebook_path": "/<CAMINHO_DO_NOTEBOOK_STAGING_CLIENTES>"
+      },
+      "post_idempotente": false,
+      "detalhe": {
+        "ativo": false,
+        "base_url": "",
+        "caminho_relativo": "",
+        "caminho_lista": "",
+        "campo_id": "",
+        "cabecalhos": {},
+        "tamanho_lote": 1,
+        "max_itens": 0,
+        "paralelismo": "sequencial",
+        "timeout_requisicao": "00:01:40",
+        "intervalo_requisicoes": "00:00:00"
+      }
+    },
+    {
+      "nome": "eventos",
+      "ativo": true,
+      "caminho_relativo": "/v1/eventos?de={janela_inicio}&ate={janela_fim}&tamanho={limite}",
+      "metodo": "GET",
+      "corpo_requisicao": "",
+      "cabecalhos": {},
+      "paginacao": {
+        "tipo": "cursor",
+        "parametro_cursor": "cursor",
+        "campo_cursor_corpo": "$.proximo_cursor",
+        "condicao_fim": {
+          "caminho": "",
+          "operador": ""
+        }
+      },
+      "limites": {
+        "intervalo_requisicoes": "00:00:00",
+        "timeout_requisicao": "00:02:00",
+        "max_requisicoes": 1000,
+        "itens_por_pagina": 1000,
+        "rowscopied_representa": "paginas"
+      },
+      "validacao": {
+        "metrica": "dataWritten",
+        "minimo": 1,
+        "exigir_resposta": false
+      },
+      "staging": {
+        "executar": false,
+        "notebook_path": "/<CAMINHO_DO_NOTEBOOK_STAGING_EVENTOS>"
+      },
+      "post_idempotente": false,
+      "detalhe": {
+        "ativo": false,
+        "base_url": "",
+        "caminho_relativo": "",
+        "caminho_lista": "",
+        "campo_id": "",
+        "cabecalhos": {},
+        "tamanho_lote": 1,
+        "max_itens": 0,
+        "paralelismo": "sequencial",
+        "timeout_requisicao": "00:01:40",
+        "intervalo_requisicoes": "00:00:00"
+      }
+    },
+    {
+      "nome": "produtos",
+      "ativo": true,
+      "caminho_relativo": "/v1/produtos?pagina={pagina}&por_pagina={limite}",
+      "metodo": "GET",
+      "corpo_requisicao": "",
+      "cabecalhos": {},
+      "paginacao": {
+        "tipo": "numero_pagina",
+        "pagina_inicial": 1,
+        "condicao_fim": {
+          "caminho": "$.dados",
+          "operador": "Empty"
+        }
+      },
+      "limites": {
+        "intervalo_requisicoes": "00:00:01",
+        "timeout_requisicao": "00:01:40",
+        "max_requisicoes": 300,
+        "itens_por_pagina": 200,
+        "rowscopied_representa": "paginas"
+      },
+      "validacao": {
+        "metrica": "dataWritten",
+        "minimo": 1,
+        "exigir_resposta": true
+      },
+      "staging": {
+        "executar": true,
+        "notebook_path": "/<CAMINHO_DO_NOTEBOOK_STAGING_PRODUTOS>"
+      },
+      "post_idempotente": false,
+      "detalhe": {
+        "ativo": false,
+        "base_url": "",
+        "caminho_relativo": "",
+        "caminho_lista": "",
+        "campo_id": "",
+        "cabecalhos": {},
+        "tamanho_lote": 1,
+        "max_itens": 0,
+        "paralelismo": "sequencial",
+        "timeout_requisicao": "00:01:40",
+        "intervalo_requisicoes": "00:00:00"
+      }
+    },
+    {
+      "nome": "parametros_gerais",
+      "ativo": false,
+      "caminho_relativo": "/v1/parametros",
+      "metodo": "GET",
+      "corpo_requisicao": "",
+      "cabecalhos": {},
+      "paginacao": {
+        "tipo": "sem_paginacao"
+      },
+      "limites": {
+        "intervalo_requisicoes": "00:00:01",
+        "timeout_requisicao": "00:01:40",
+        "max_requisicoes": 1,
+        "itens_por_pagina": 1,
+        "rowscopied_representa": "paginas"
+      },
+      "validacao": {
+        "metrica": "dataWritten",
+        "minimo": 1,
+        "exigir_resposta": true
+      },
+      "staging": {
+        "executar": false,
+        "notebook_path": "/<CAMINHO_DO_NOTEBOOK_STAGING_PARAMETROS>"
+      },
+      "post_idempotente": false,
+      "detalhe": {
+        "ativo": false,
+        "base_url": "",
+        "caminho_relativo": "",
+        "caminho_lista": "",
+        "campo_id": "",
+        "cabecalhos": {},
+        "tamanho_lote": 1,
+        "max_itens": 0,
+        "paralelismo": "sequencial",
+        "timeout_requisicao": "00:01:40",
+        "intervalo_requisicoes": "00:00:00"
+      }
+    }
+  ]
+}

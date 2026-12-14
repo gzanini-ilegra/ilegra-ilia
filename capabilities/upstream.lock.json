@@ -1,0 +1,392 @@
+{
+  "schema_version": 1,
+  "dependencies": [
+    {
+      "id": "azure-data-factory",
+      "repository": "https://github.com/MicrosoftDocs/Agent-Skills",
+      "source_path": "skills/azure-data-factory",
+      "revision": "6ecdaf59cde880d0ef3d1715357b6c0b0c6696d8",
+      "modified_upstream_files": false,
+      "files": {
+        "SKILL.md": "035d8ae11b3385e5a6ff01cf5956e6b0905fd890f46cf30c07902f14f3c843e4"
+      },
+      "package_path": "skills/generalistas/azure-data-factory",
+      "original_hashes_for_edition_edits": {
+        "SKILL.md": "eb5771c101f7e25d2f4579ba912a1a4f23255535fbf6e5ab6c84bd086cc49b09"
+      }
+    },
+    {
+      "id": "azure-synapse-analytics",
+      "repository": "https://github.com/MicrosoftDocs/Agent-Skills",
+      "source_path": "skills/azure-synapse-analytics",
+      "revision": "6ecdaf59cde880d0ef3d1715357b6c0b0c6696d8",
+      "modified_upstream_files": false,
+      "files": {
+        "SKILL.md": "374e07eaecd32119655b6728ee6269f99280eed196b8763fe70058f4ad1f27ce"
+      },
+      "package_path": "skills/generalistas/azure-synapse-analytics",
+      "original_hashes_for_edition_edits": {
+        "SKILL.md": "672cd590e7f3121d4ac6c696333213e47a05fbb9865a9d2b2abaf307d53070a1"
+      }
+    },
+    {
+      "id": "azure-blob-storage",
+      "repository": "https://github.com/MicrosoftDocs/Agent-Skills",
+      "source_path": "skills/azure-blob-storage",
+      "revision": "6ecdaf59cde880d0ef3d1715357b6c0b0c6696d8",
+      "modified_upstream_files": false,
+      "files": {
+        "SKILL.md": "4e8066e88f707cd6943c8f9affd7711fea880b8e119fe2689bea615f9c3ed429"
+      },
+      "package_path": "skills/generalistas/azure-blob-storage",
+      "original_hashes_for_edition_edits": {
+        "SKILL.md": "8e908f6cdcb633170d7aff3e476f6985ad49250795666c66f66253a91fd58962"
+      }
+    },
+    {
+      "id": "azure-files",
+      "repository": "https://github.com/MicrosoftDocs/Agent-Skills",
+      "source_path": "skills/azure-files",
+      "revision": "6ecdaf59cde880d0ef3d1715357b6c0b0c6696d8",
+      "modified_upstream_files": false,
+      "files": {
+        "SKILL.md": "81950269eeb631d6bf7ee13fe9c7215e30a764996975ba2d892c3049088ad5e9"
+      },
+      "package_path": "skills/generalistas/azure-files",
+      "original_hashes_for_edition_edits": {
+        "SKILL.md": "8acd8509c286538ef0c7b59d42df4b34a457980db566d1ef30666779759297e3"
+      }
+    },
+    {
+      "id": "azure-databricks",
+      "repository": "https://github.com/MicrosoftDocs/Agent-Skills",
+      "source_path": "skills/azure-databricks",
+      "revision": "6ecdaf59cde880d0ef3d1715357b6c0b0c6696d8",
+      "modified_upstream_files": false,
+      "files": {
+        "architecture-patterns.md": "55799db1e91a4375de2e0787b7c4c1cad213cf74b1a4ac9c242b436bb7dbdb2c",
+        "configuration.md": "d7029541f803bf3b6a10adfcd0535ca06d6532d9537ba045b480f2a6a8d93f07",
+        "decision-making.md": "4da0ee754de33897f4b87026e154de9af0e1cee595c49434a2db3c7bc872a4be",
+        "deployment.md": "3dad00f553aef66077ceb73b938fad0a5aa6fcf3bc964f69932d265415ee6752",
+        "integrations.md": "86a3be7b22f7874733d6f2d59f673cac650d039f15847e5e1e4a6bd4138f2ab9",
+        "limits-quotas.md": "9bb5e3a211e7049d11f3595bd601d43294580bf10308397808c14d4337dcfba1",
+        "security.md": "29e687d367d3dd0751996883a168a716ae3692e18b70b8a950f0960f081b3368",
+        "SKILL.md": "d1229f92fc2cd36af8ce78bf44a7266941fd3d198d79025a6321da0088e162d2"
+      },
+      "package_path": "skills/generalistas/azure-databricks",
+      "original_hashes_for_edition_edits": {
+        "configuration.md": "5584f03b05b09508c9be5d620a350924ac2c06eca6cd9d464419dcd1b9c9225e",
+        "integrations.md": "97a4ba6dead7394a85818234653cc80909ff5a0596a4fb3fe8ed452ae3291d80",
+        "security.md": "face300a559d23cccdc72d28eb7d0a9051232c009e4fc908593b6f223c2d7a5b",
+        "SKILL.md": "fb84bf76a37f91392aa7329aff76ce0ed16756b444b73e5f7b5afd10b93e95a2"
+      }
+    },
+    {
+      "id": "azure-functions",
+      "repository": "https://github.com/MicrosoftDocs/Agent-Skills",
+      "source_path": "skills/azure-functions",
+      "revision": "6ecdaf59cde880d0ef3d1715357b6c0b0c6696d8",
+      "modified_upstream_files": false,
+      "files": {
+        "SKILL.md": "4032e85c43499a3e59c454ed4208d15d4f94b5ff66f63c97fed5d215ca13984f"
+      },
+      "package_path": "skills/generalistas/azure-functions"
+    },
+    {
+      "id": "azure-logic-apps",
+      "repository": "https://github.com/MicrosoftDocs/Agent-Skills",
+      "source_path": "skills/azure-logic-apps",
+      "revision": "6ecdaf59cde880d0ef3d1715357b6c0b0c6696d8",
+      "modified_upstream_files": false,
+      "files": {
+        "SKILL.md": "185143eecd266d5e078182259ffc74d5650fb84212bcc1a0284ca72e0018809f"
+      },
+      "package_path": "skills/generalistas/azure-logic-apps",
+      "original_hashes_for_edition_edits": {
+        "SKILL.md": "b06737105acfdba7fa7ba5f5f58d9fadc27334b611981f9f294fa337881ca425"
+      }
+    },
+    {
+      "id": "azure-key-vault",
+      "repository": "https://github.com/MicrosoftDocs/Agent-Skills",
+      "source_path": "skills/azure-key-vault",
+      "revision": "6ecdaf59cde880d0ef3d1715357b6c0b0c6696d8",
+      "modified_upstream_files": false,
+      "files": {
+        "SKILL.md": "8a549e53beae3eda9ee2d7791bade8294a6480b1013e5a007d7bdbcb7feaf4cc"
+      },
+      "package_path": "skills/generalistas/azure-key-vault",
+      "original_hashes_for_edition_edits": {
+        "SKILL.md": "9b03c87b6633bf6d4b96cf2e0c089ca84e40f9cabeb796112ac3496af3160e4c"
+      }
+    },
+    {
+      "id": "azure-devops",
+      "repository": "https://github.com/MicrosoftDocs/Agent-Skills",
+      "source_path": "skills/azure-devops",
+      "revision": "6ecdaf59cde880d0ef3d1715357b6c0b0c6696d8",
+      "modified_upstream_files": false,
+      "files": {
+        "SKILL.md": "c9e7cfc4eda2ec337cbea3633451a004448deb9781bce3fdfcacc822913f3684"
+      },
+      "package_path": "skills/generalistas/azure-devops",
+      "original_hashes_for_edition_edits": {
+        "SKILL.md": "498a1bbf100d9c19092d5ab3a65f0a3afe17c1dd1847f1ce727477c588ba48a5"
+      }
+    },
+    {
+      "id": "azure-repos",
+      "repository": "https://github.com/MicrosoftDocs/Agent-Skills",
+      "source_path": "skills/azure-repos",
+      "revision": "6ecdaf59cde880d0ef3d1715357b6c0b0c6696d8",
+      "modified_upstream_files": false,
+      "files": {
+        "SKILL.md": "956e16857d5517bb0f513470a54c24c7f2b0fc32a3323f803d5386c0468bfbc6"
+      },
+      "package_path": "skills/generalistas/azure-repos"
+    },
+    {
+      "id": "azure-pipelines",
+      "repository": "https://github.com/MicrosoftDocs/Agent-Skills",
+      "source_path": "skills/azure-pipelines",
+      "revision": "6ecdaf59cde880d0ef3d1715357b6c0b0c6696d8",
+      "modified_upstream_files": false,
+      "files": {
+        "SKILL.md": "72966796769e3d978d55bb103e312e1df096fbe66fe2c67bda24d771372af69e"
+      },
+      "package_path": "skills/generalistas/azure-pipelines",
+      "original_hashes_for_edition_edits": {
+        "SKILL.md": "56a271f59f331f929e027d74a5a6549cb85baa214c582e50d7010ffd816ca813"
+      }
+    },
+    {
+      "id": "azure-rbac",
+      "repository": "https://github.com/MicrosoftDocs/Agent-Skills",
+      "source_path": "skills/azure-rbac",
+      "revision": "6ecdaf59cde880d0ef3d1715357b6c0b0c6696d8",
+      "modified_upstream_files": false,
+      "files": {
+        "SKILL.md": "23d7f97006075014f4165d4bd1a1ca09eec30380f50ae5225b1404e5ac8f481c"
+      },
+      "package_path": "skills/generalistas/azure-rbac",
+      "original_hashes_for_edition_edits": {
+        "SKILL.md": "d0cc8cc500637b01a31acb4f2318b6e2fe05bfafd91e2e9198bd772be71ce5c6"
+      }
+    },
+    {
+      "id": "azure-private-link",
+      "repository": "https://github.com/MicrosoftDocs/Agent-Skills",
+      "source_path": "skills/azure-private-link",
+      "revision": "6ecdaf59cde880d0ef3d1715357b6c0b0c6696d8",
+      "modified_upstream_files": false,
+      "files": {
+        "SKILL.md": "f61e07c49af409e89a002860dbe7cbb160c71cbbf76878662622df280df1ec48"
+      },
+      "package_path": "skills/generalistas/azure-private-link"
+    },
+    {
+      "id": "azure-virtual-network",
+      "repository": "https://github.com/MicrosoftDocs/Agent-Skills",
+      "source_path": "skills/azure-virtual-network",
+      "revision": "6ecdaf59cde880d0ef3d1715357b6c0b0c6696d8",
+      "modified_upstream_files": false,
+      "files": {
+        "SKILL.md": "c39aa2c72b2666731be57aeefbcb6dbbba1e798ee6d441a3df5ecc9286ae6054"
+      },
+      "package_path": "skills/generalistas/azure-virtual-network",
+      "original_hashes_for_edition_edits": {
+        "SKILL.md": "9a8b855b0eb325f3024d5030109c9580614efcd96959384249ea90563bcd4d0b"
+      }
+    },
+    {
+      "id": "azure-storage",
+      "repository": "https://github.com/microsoft/azure-skills",
+      "source_path": "skills/azure-storage",
+      "revision": "f5ae01d7d0d790528b336431d78e4063397505f5",
+      "modified_upstream_files": false,
+      "files": {
+        "SKILL.md": "cf527b7c89b54194a9e2475dfaa25a454ef8f8417d7674b3a714d34368f613f9",
+        "references/auth-best-practices.md": "34f6fe88e2b5819c1a0f24aa3930a060d9504fee68ea4b363f0912a78daa5396",
+        "references/sdk-usage.md": "954fa6e2c97facb2612a4c5e1f01294b09dc31ec44f755b5d86cff6b4b134a7a",
+        "references/sdk/azure-data-tables-java.md": "b70a8bc0fa7d587aec8ec9485bd68577d9685640dcce77d337ff039d9879c24b",
+        "references/sdk/azure-data-tables-py.md": "1f37fe3ba56ac8c1244461dc725fc1a8bc6d696073ff25cad52933be7be86049",
+        "references/sdk/azure-storage-blob-java.md": "f4e2a5ab810cfddd2c3c681814feaa216dc5059161e3c37326fee6910c2a82d0",
+        "references/sdk/azure-storage-blob-py.md": "afdd86c5b3e59452e36819195f578ee47207c9f4fd639e047675ef95cbd903d8",
+        "references/sdk/azure-storage-blob-rust.md": "0c0e37e728cc1115e74286d38c7f8ae1489b627f1231dab26a2229a43e8e0bcd",
+        "references/sdk/azure-storage-blob-ts.md": "fbcaa7379e7d98247675efd82553cacaef50abc1c61af547fcaf00e03c9c1d3d",
+        "references/sdk/azure-storage-file-datalake-py.md": "46abbb1effec468c999844cf6e0188691d9fb160da47385a56ed7d1c7d63ca43",
+        "references/sdk/azure-storage-file-share-py.md": "2ad59e6ec4fff052f565a63c4643fad85cd643e4de288d84ef0fc6249c7a521d",
+        "references/sdk/azure-storage-file-share-ts.md": "5cc219bb649529a29d735d9051eaf03b5a649a59d3ee7842e0da878ba1e8797c",
+        "references/sdk/azure-storage-queue-py.md": "a12ff28b4598f8a62ed22f820882afd954bc873788c17c90db5cbe2af0b2f531",
+        "references/sdk/azure-storage-queue-ts.md": "e9f68c8279e8ba5623a6495e209619a7f9cfad7f07beb0d81e2a4ed26231f284"
+      },
+      "package_path": "skills/generalistas/azure-storage"
+    },
+    {
+      "id": "databricks-core",
+      "repository": "https://github.com/databricks/databricks-agent-skills",
+      "source_path": "plugins/databricks/codex/skills/databricks-core",
+      "revision": "11e8e824becc0b4fdcbcb97d3ae5fcf716c320da",
+      "modified_upstream_files": false,
+      "files": {
+        "databricks-cli-auth.md": "366d1732c26c7bcd2939fbb904ec5401ec8fe119c5fb50cd327700f30f50ea8d",
+        "databricks-cli-install.md": "e96ba3cdba8c5aa7192cd9fcde4e5a1395d8636f3675c7416e1bc89e82ef85fa",
+        "manual-data-exploration.md": "511fbd3bd703eef9898835d7136d1bbadf6764ef19b5d430c4261a49adfae57f",
+        "SKILL.md": "8b08c3e3dec893162e4750fc9ec0f6b4c0f70ffb6b7f637e6396062b972f15e5",
+        "agents/openai.yaml": "8c6cc7d4ea613427f5c460357f6dda4c6de340fdf1fa0077ebfefb7afe8b82be",
+        "assets/databricks.png": "06873c31ebda49d6ec5a730749c3dd1d0a140495f235cb1c0256cb2a3d1de850",
+        "assets/databricks.svg": "00e528e4d5e665dbb5784e3d028b74ecf74405e5ff5a9c75a4d8661f05bda91c"
+      },
+      "package_path": "skills/generalistas/databricks-core"
+    },
+    {
+      "id": "databricks-docs",
+      "repository": "https://github.com/databricks/databricks-agent-skills",
+      "source_path": "plugins/databricks/codex/skills/databricks-docs",
+      "revision": "11e8e824becc0b4fdcbcb97d3ae5fcf716c320da",
+      "modified_upstream_files": false,
+      "files": {
+        "SKILL.md": "d9ee46dc5c08a033541335c8549f1a095b6e4b6d5de315ce0e307e8a1736260f",
+        "agents/openai.yaml": "b68655e9829abc722577110fa492f88f5845b8b6cefe03489270e351e1de0623",
+        "assets/databricks.png": "06873c31ebda49d6ec5a730749c3dd1d0a140495f235cb1c0256cb2a3d1de850",
+        "assets/databricks.svg": "00e528e4d5e665dbb5784e3d028b74ecf74405e5ff5a9c75a4d8661f05bda91c"
+      },
+      "package_path": "skills/generalistas/databricks-docs"
+    },
+    {
+      "id": "databricks-python-sdk",
+      "repository": "https://github.com/databricks/databricks-agent-skills",
+      "source_path": "plugins/databricks/codex/skills/databricks-python-sdk",
+      "revision": "11e8e824becc0b4fdcbcb97d3ae5fcf716c320da",
+      "modified_upstream_files": false,
+      "files": {
+        "SKILL.md": "1cf3702fd174d316e6fc8f836a3dfe2bad74595ce64352b6ae04128694aa240a",
+        "agents/openai.yaml": "666ddb456954f7d3fd5ab50b848c75e76604baf1cecc89fa3218d42b71e58e29",
+        "assets/databricks.png": "06873c31ebda49d6ec5a730749c3dd1d0a140495f235cb1c0256cb2a3d1de850",
+        "assets/databricks.svg": "00e528e4d5e665dbb5784e3d028b74ecf74405e5ff5a9c75a4d8661f05bda91c",
+        "examples/1-authentication.py": "ad778285c49886cf505abbf091ee434d18cbbe45632091e401f8b35f14a0f066",
+        "examples/2-clusters-and-jobs.py": "931662715e02fdaba72e651893126e98ed6cf87f318c76134aba9a517261fccd",
+        "examples/3-sql-and-warehouses.py": "24133cded7984b791332c36f4aaa305c33a599f92ed7b7cc6ddddb28fb043768",
+        "examples/4-unity-catalog.py": "1855dffce8f7d4f903a4d645ad061a13cbc40e3c7641aa6f8f96cc887077c851",
+        "examples/5-serving-and-vector-search.py": "22c579acb5ddd314068c7f3ba3e4a4f1deeaf260a33bf51acaceea6d99147631",
+        "references/doc-index.md": "02d4141e18b407e62b64d254241abb78389221654ab9bd51c43a532da77b290e"
+      },
+      "package_path": "skills/generalistas/databricks-python-sdk"
+    },
+    {
+      "id": "databricks-dbsql",
+      "repository": "https://github.com/databricks/databricks-agent-skills",
+      "source_path": "plugins/databricks/codex/skills/databricks-dbsql",
+      "revision": "11e8e824becc0b4fdcbcb97d3ae5fcf716c320da",
+      "modified_upstream_files": false,
+      "files": {
+        "SKILL.md": "6a385e66d7de495b9adc9b20417c538862cbed0fb04d31b9729bc51508ac594c",
+        "agents/openai.yaml": "5a3ea80e8f020d1223ffc3eae2a9d46678650405344ca82e18cd6a708d3a5c37",
+        "assets/databricks.png": "06873c31ebda49d6ec5a730749c3dd1d0a140495f235cb1c0256cb2a3d1de850",
+        "assets/databricks.svg": "00e528e4d5e665dbb5784e3d028b74ecf74405e5ff5a9c75a4d8661f05bda91c",
+        "references/ai-functions.md": "8ddd07806374bbef75dbd941f08ce23385610a950ba135b536679832c58e1469",
+        "references/best-practices.md": "fabd6fa7457fe06373fd9c26925dcd3f104cf4eead870c80cda50d9f51deebfe",
+        "references/geospatial-collations.md": "23579de0add0babf26cc98a326a4825e392d1ee9b2785d3b2fcb8d60c8f3453d",
+        "references/materialized-views-pipes.md": "cfc75867d6268130f167232b0755cf3659172179901063ee10787bcd4a36da70",
+        "references/sql-scripting.md": "67a3580b4cdeaeac31b70f30f6e09235c9a8d89df2e900e771f21c50dd8ce038"
+      },
+      "package_path": "skills/generalistas/databricks-dbsql"
+    },
+    {
+      "id": "databricks-unity-catalog",
+      "repository": "https://github.com/databricks/databricks-agent-skills",
+      "source_path": "plugins/databricks/codex/skills/databricks-unity-catalog",
+      "revision": "11e8e824becc0b4fdcbcb97d3ae5fcf716c320da",
+      "modified_upstream_files": false,
+      "files": {
+        "SKILL.md": "a1d8a2dbb572ff4197d362d026335e2615336dad8b0620235b4debd5cdf1ae90",
+        "agents/openai.yaml": "9a745ac030120b59a47a5092cbdb105b07034396fa47966e7a5b71656aacd873",
+        "assets/databricks.png": "06873c31ebda49d6ec5a730749c3dd1d0a140495f235cb1c0256cb2a3d1de850",
+        "assets/databricks.svg": "00e528e4d5e665dbb5784e3d028b74ecf74405e5ff5a9c75a4d8661f05bda91c",
+        "references/1-access-control.md": "b89b9e97b6c41a7fad10bff16fbdb7f328c9eca22568c2622a3bde276c485516",
+        "references/2-external-locations.md": "dca8f7443d3ef563f495e4ed859e9eed69aac0cc81ea87650dda5ffda6c76cf7",
+        "references/3-securables-ddl.md": "8199b93d15198135b83f43a62d37986a9daa7c791ec854f724b0805b59ae5575",
+        "references/4-fine-grained-access.md": "2cbbf51bbe305ee5bde9fc0a0ffb23fbadd568e0a8989d4adcff925629d8a1c4",
+        "references/5-system-tables.md": "19e652a94a8b3250ff845e324f309975bc6df7b39adf16926322960409e2efab",
+        "references/6-volumes.md": "f2b488f21f7cbe19da494ff14d4a9764732423379cb412c40361a32562b96880",
+        "references/7-data-profiling.md": "14941e4dfed008eed534dec9d23d968d987cf0a837ba06107315cfe901f537e2"
+      },
+      "package_path": "skills/generalistas/databricks-unity-catalog"
+    },
+    {
+      "id": "databricks-spark-structured-streaming",
+      "repository": "https://github.com/databricks/databricks-agent-skills",
+      "source_path": "plugins/databricks/codex/skills/databricks-spark-structured-streaming",
+      "revision": "11e8e824becc0b4fdcbcb97d3ae5fcf716c320da",
+      "modified_upstream_files": false,
+      "files": {
+        "SKILL.md": "0bef93492116658f96274029020dc199685fe8c9fa62e9d00264b85f09cce0ef",
+        "agents/openai.yaml": "17065383f3c5034ac8c13a8d675b528932580de9ddaeae24ba9edfe5f5ec899e",
+        "assets/databricks.png": "06873c31ebda49d6ec5a730749c3dd1d0a140495f235cb1c0256cb2a3d1de850",
+        "assets/databricks.svg": "00e528e4d5e665dbb5784e3d028b74ecf74405e5ff5a9c75a4d8661f05bda91c",
+        "references/checkpoint-best-practices.md": "8b5df6abe49178503cc2566eb8b264e487972bc19d643cfbd9438f3b91435409",
+        "references/kafka-streaming.md": "c1fa3571527a585babd1d93523af153a32eb35f629426950a07928ddf9e2ef51",
+        "references/lakebase-sink-python.md": "0b7e0bdaec5bb93532acace521943c7a8b4ca0710aa75bae6ae059eb6ee9f268",
+        "references/merge-operations.md": "a76cddcad4b0635fd8109091bcf42986e49b739457285d074491998557a899a0",
+        "references/multi-sink-writes.md": "94f252e6d50a1befcbfd32b46f6b7f501ead02ebaf6e06fd5d42948221607ee3",
+        "references/real-time-mode.md": "094f28b4d202454c8ae5193be1710fc3827a572898e6519205895bf81f846d83",
+        "references/stateful-operations.md": "4655771e9d9289b0577d51abb8ddbffac9f0224df822ecc28ec2047a6368150c",
+        "references/stream-static-joins.md": "36c52c108221a10b697d9526b5a86751d84aef4bfdbac3065cb166589c1b876d",
+        "references/stream-stream-joins.md": "6bd0bb8a8f3544872002122dd338137af44a0c8870fea6a6f3a38f23d81aaf5a",
+        "references/streaming-best-practices.md": "21111e071580f089b49f0cba30108634aaef3967c0631fd1541ee5da49ff4a41",
+        "references/trigger-and-cost-optimization.md": "f571c7f4603a18a10e730dbf1aff39d4c759e4c81ceb795a845436ec4c99ab5b"
+      },
+      "package_path": "skills/generalistas/databricks-spark-structured-streaming"
+    },
+    {
+      "id": "dispatching-parallel-agents",
+      "repository": "https://github.com/obra/superpowers",
+      "revision": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "source_path": "skills/dispatching-parallel-agents",
+      "modified_upstream_files": false,
+      "package_path": "skills/generalistas/dispatching-parallel-agents",
+      "files": {
+        "SKILL.md": "1968923066f3b707eb01d1992cdf4c42284c3855f70253b9cd5000ff45fca13c"
+      }
+    }
+  ],
+  "supporting_reference_files": [
+    {
+      "relative_path": "databricks-lakebase/references/connectivity.md",
+      "sha256": "28dccb0b33f8f0576ca5206cff665cfd2516e2c64874c1fe775e94a3bfbce98e",
+      "repository": "https://github.com/databricks/databricks-agent-skills",
+      "revision": "11e8e824becc0b4fdcbcb97d3ae5fcf716c320da",
+      "source_path": "plugins/databricks/codex/skills/databricks-lakebase/references/connectivity.md",
+      "purpose": "Referenced documentation only; no SKILL.md is installed for this related product.",
+      "package_path": "skills/generalistas/databricks-lakebase/references/connectivity.md"
+    },
+    {
+      "relative_path": "databricks-lakebase/references/computes-and-scaling.md",
+      "sha256": "6fe0ca90dc9c4b54b2eec7384c697656b6563d6d65cb683b40dc6261530ba7a4",
+      "repository": "https://github.com/databricks/databricks-agent-skills",
+      "revision": "11e8e824becc0b4fdcbcb97d3ae5fcf716c320da",
+      "source_path": "plugins/databricks/codex/skills/databricks-lakebase/references/computes-and-scaling.md",
+      "purpose": "Referenced documentation only; no SKILL.md is installed for this related product.",
+      "package_path": "skills/generalistas/databricks-lakebase/references/computes-and-scaling.md"
+    },
+    {
+      "relative_path": "databricks-lakebase/references/lakehouse-sync.md",
+      "sha256": "f6e8402e8b60103c7517566eb99798a62eab3b51d19152ab0570ecd340d7999c",
+      "repository": "https://github.com/databricks/databricks-agent-skills",
+      "revision": "11e8e824becc0b4fdcbcb97d3ae5fcf716c320da",
+      "source_path": "plugins/databricks/codex/skills/databricks-lakebase/references/lakehouse-sync.md",
+      "purpose": "Referenced documentation only; no SKILL.md is installed for this related product.",
+      "package_path": "skills/generalistas/databricks-lakebase/references/lakehouse-sync.md"
+    },
+    {
+      "relative_path": "databricks-pipelines/references/real-time-mode.md",
+      "sha256": "e813eef62df6a96bcde6bd82563e93b28901ff30eed362427f9f0b2da3fcacbf",
+      "repository": "https://github.com/databricks/databricks-agent-skills",
+      "revision": "11e8e824becc0b4fdcbcb97d3ae5fcf716c320da",
+      "source_path": "plugins/databricks/codex/skills/databricks-pipelines/references/real-time-mode.md",
+      "purpose": "Referenced documentation only; no SKILL.md is installed for this related product.",
+      "package_path": "skills/generalistas/databricks-pipelines/references/real-time-mode.md"
+    }
+  ],
+  "shared_dependencies": []
+}

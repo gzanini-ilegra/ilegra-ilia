@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "project": "ILIA",
+  "source_workspace": ".",
+  "default_client": "tke",
+  "context_path": "clients/tke",
+  "note": "Arquivo do ILIA, lido pelas habilidades; não é configuração nativa do Codex."
+}

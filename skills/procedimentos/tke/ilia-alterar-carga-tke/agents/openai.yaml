@@ -1,0 +1,6 @@
+interface:
+  display_name: "ILIA Alteração de carga TKE"
+  short_description: "Descobrir o que existe e o impacto antes de alterar uma carga"
+  default_prompt: "Use $ilia-alterar-carga-tke para conduzir a alteração desta pipeline começando pelo preflight de acesso e pela leitura do que já existe."
+policy:
+  allow_implicit_invocation: true

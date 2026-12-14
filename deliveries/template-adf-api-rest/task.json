@@ -1,0 +1,163 @@
+{
+  "id": "template-adf-api-rest",
+  "cliente": "tke",
+  "objetivo": "Template ADF parametrizado para consumo de APIs REST (paginacao, limites, retry, paralelismo) gravando em 01-landing",
+  "rd020": "nao se aplica (padrao tecnico interno, sem demanda de negocio)",
+  "branch": "feat/template-adf-api-rest",
+  "habilidades_carregadas": [
+    "ilia:adf-authoring",
+    "ilia:ilia",
+    "ilia:ilia-engenharia-tke",
+    "ilia:ilia-isolar-git"
+  ],
+  "recursos_criados": [
+    {
+      "tipo": "branch",
+      "nome": "feat/template-adf-api-rest",
+      "ambiente": "local"
+    },
+    {
+      "tipo": "pasta",
+      "nome": "deliveries/template-adf-api-rest",
+      "ambiente": "local"
+    },
+    {
+      "tipo": "arquivo",
+      "nome": "deliveries/template-adf-api-rest/adf/dataset/ds_api_rest_anonimo.json",
+      "ambiente": "local"
+    },
+    {
+      "tipo": "arquivo",
+      "nome": "deliveries/template-adf-api-rest/adf/dataset/ds_api_rest_msi.json",
+      "ambiente": "local"
+    },
+    {
+      "tipo": "arquivo",
+      "nome": "deliveries/template-adf-api-rest/adf/dataset/ds_api_rest_oauth2.json",
+      "ambiente": "local"
+    },
+    {
+      "tipo": "arquivo",
+      "nome": "deliveries/template-adf-api-rest/adf/linkedService/ls_api_rest_anonimo.json",
+      "ambiente": "local"
+    },
+    {
+      "tipo": "arquivo",
+      "nome": "deliveries/template-adf-api-rest/adf/linkedService/ls_api_rest_msi.json",
+      "ambiente": "local"
+    },
+    {
+      "tipo": "arquivo",
+      "nome": "deliveries/template-adf-api-rest/adf/linkedService/ls_api_rest_oauth2.json",
+      "ambiente": "local"
+    },
+    {
+      "tipo": "arquivo",
+      "nome": "deliveries/template-adf-api-rest/adf/pipeline/pl_api_rest_endpoint.json",
+      "ambiente": "local"
+    },
+    {
+      "tipo": "arquivo",
+      "nome": "deliveries/template-adf-api-rest/adf/pipeline/pl_api_rest_orquestrador.json",
+      "ambiente": "local"
+    },
+    {
+      "tipo": "arquivo",
+      "nome": "deliveries/template-adf-api-rest/documentacao/template_api_rest/README.md",
+      "ambiente": "local"
+    },
+    {
+      "tipo": "arquivo",
+      "nome": "deliveries/template-adf-api-rest/documentacao/template_api_rest/config/exemplo_config_api.json",
+      "ambiente": "local"
+    },
+    {
+      "tipo": "arquivo",
+      "nome": "deliveries/template-adf-api-rest/documentacao/template_api_rest/config/schema_config_api.json",
+      "ambiente": "local"
+    },
+    {
+      "tipo": "arquivo",
+      "nome": "deliveries/template-adf-api-rest/documentacao/template_api_rest/tests/validar_template.py",
+      "ambiente": "local"
+    },
+    {
+      "tipo": "branch",
+      "nome": "template_api_rest_padrao",
+      "ambiente": "Azure DevOps TKE-LATAM/TKE BULA Data Analytics (repo do DataFactory-tk)",
+      "commit": "ffe87d9190",
+      "base": "main@443334e0",
+      "pr": 1441,
+      "historico": "commit 66329a0454 sem pai (erro) removido; PR 1440 abandonado"
+    },
+    {
+      "tipo": "arquivo",
+      "nome": "deliveries/template-adf-api-rest/adf/pipeline/pl_api_rest_detalhe.json",
+      "ambiente": "local",
+      "criado_em": "2026-11-13T10:14:43+00:00",
+      "nota": ""
+    },
+    {
+      "tipo": "arquivo",
+      "nome": "deliveries/template-adf-api-rest/adf/pipeline/pl_api_rest_detalhe_lote.json",
+      "ambiente": "local",
+      "criado_em": "2026-11-13T10:14:43+00:00",
+      "nota": ""
+    },
+    {
+      "tipo": "arquivo",
+      "nome": "deliveries/template-adf-api-rest/documentacao/template_api_rest/config/pl_teste_api_rest_esales_propostas.json",
+      "ambiente": "local",
+      "criado_em": "2026-11-13T10:14:43+00:00",
+      "nota": ""
+    },
+    {
+      "tipo": "branch",
+      "nome": "teste_template_api_rest_esales",
+      "ambiente": "dev",
+      "criado_em": "2026-11-13T10:36:06+00:00",
+      "nota": "branch no repo DataFactory-tk a partir do main (commit f8d4a49eb5); so para teste, nao entra no PR 1441"
+    },
+    {
+      "tipo": "branch",
+      "nome": "teste_template_api_rest_esales_v2",
+      "ambiente": "dev",
+      "criado_em": "2026-11-13T10:42:15+00:00",
+      "nota": "substitui o teste_template_api_rest_esales (If dentro de Switch); commit 260e942cc0 a partir do main"
+    },
+    {
+      "tipo": "branch",
+      "nome": "teste_template_api_rest_esales_v3",
+      "ambiente": "dev",
+      "criado_em": "2026-11-13T11:15:06+00:00",
+      "nota": "substitui v2 (ForEach dentro de Switch)"
+    }
+  ],
+  "limites": "Somente JSON local; nada publicado, disparado ou depurado no ADF. adf/ contem so artefatos novos; ADLS_JSON, ADLS_JSON_QA, Data_Lake, QA_Data_Lake, KV_DataFactory_tk e Databricks_TKE ja existem no factory e sao apenas referenciados.",
+  "log": [
+    {
+      "at": "2026-11-13T10:14:43+00:00",
+      "text": "Recurso criado pela tarefa: arquivo deliveries/template-adf-api-rest/adf/pipeline/pl_api_rest_detalhe.json (local)."
+    },
+    {
+      "at": "2026-11-13T10:14:43+00:00",
+      "text": "Recurso criado pela tarefa: arquivo deliveries/template-adf-api-rest/adf/pipeline/pl_api_rest_detalhe_lote.json (local)."
+    },
+    {
+      "at": "2026-11-13T10:14:43+00:00",
+      "text": "Recurso criado pela tarefa: arquivo deliveries/template-adf-api-rest/documentacao/template_api_rest/config/pl_teste_api_rest_esales_propostas.json (local)."
+    },
+    {
+      "at": "2026-11-13T10:36:06+00:00",
+      "text": "Recurso criado pela tarefa: branch teste_template_api_rest_esales (dev)."
+    },
+    {
+      "at": "2026-11-13T10:42:15+00:00",
+      "text": "Recurso criado pela tarefa: branch teste_template_api_rest_esales_v2 (dev)."
+    },
+    {
+      "at": "2026-11-13T11:15:06+00:00",
+      "text": "Recurso criado pela tarefa: branch teste_template_api_rest_esales_v3 (dev)."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "name": "ls_api_rest_oauth2",
+  "properties": {
+    "type": "RestService",
+    "parameters": {
+      "base_url": {
+        "type": "String"
+      },
+      "token_endpoint": {
+        "type": "String"
+      },
+      "client_id": {
+        "type": "String"
+      },
+      "segredo_client_nome": {
+        "type": "String"
+      },
+      "escopo": {
+        "type": "String",
+        "defaultValue": ""
+      }
+    },
+    "annotations": [
+      "template_api_rest",
+      "auth=oauth2_client_credential",
+      "variante_opcional"
+    ],
+    "typeProperties": {
+      "url": "@{linkedService().base_url}",
+      "enableServerCertificateValidation": true,
+      "authenticationType": "OAuth2ClientCredential",
+      "tokenEndpoint": "@{linkedService().token_endpoint}",
+      "clientId": "@{linkedService().client_id}",
+      "clientSecret": {
+        "type": "AzureKeyVaultSecret",
+        "secretName": "@{linkedService().segredo_client_nome}",
+        "store": {
+          "referenceName": "KV_DataFactory_tk",
+          "type": "LinkedServiceReference"
+        }
+      },
+      "scope": "@{linkedService().escopo}"
+    }
+  }
+}

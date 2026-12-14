@@ -1,0 +1,4 @@
+interface:
+  display_name: "Guiar entendimento e alternativas"
+  short_description: "Conduza descoberta, brainstorming, explicações e crítica cons."
+  default_prompt: "Use $ilia-guiar-demanda para guiar entendimento e alternativas."

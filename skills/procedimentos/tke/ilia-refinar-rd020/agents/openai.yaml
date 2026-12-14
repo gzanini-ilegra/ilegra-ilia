@@ -1,0 +1,6 @@
+interface:
+  display_name: "ILIA Refinar RD020"
+  short_description: "Refinar demanda e identificar lacunas no RD020"
+  default_prompt: "Use $ilia-refinar-rd020 para verificar esta demanda e identificar as perguntas pendentes."
+policy:
+  allow_implicit_invocation: true

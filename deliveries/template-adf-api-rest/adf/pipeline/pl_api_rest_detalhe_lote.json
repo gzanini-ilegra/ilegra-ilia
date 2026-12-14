@@ -1,0 +1,808 @@
+{
+  "name": "pl_api_rest_detalhe_lote",
+  "properties": {
+    "description": "Busca o detalhe de um lote de ids. Obtem credencial/token proprio para que lotes longos nao usem token vencido.",
+    "folder": {
+      "name": "Templates/API REST"
+    },
+    "annotations": [
+      "template_api_rest"
+    ],
+    "parameters": {
+      "config": {
+        "type": "Object"
+      },
+      "endpoint": {
+        "type": "Object"
+      },
+      "run_id": {
+        "type": "String"
+      },
+      "itens": {
+        "type": "Array"
+      },
+      "lote": {
+        "type": "Int"
+      },
+      "container_landing": {
+        "type": "String"
+      },
+      "diretorio_detalhe": {
+        "type": "String"
+      }
+    },
+    "variables": {
+      "valor_cabecalho_auth": {
+        "type": "String",
+        "defaultValue": ""
+      },
+      "corpo_login": {
+        "type": "String",
+        "defaultValue": ""
+      },
+      "corpo_login_aux": {
+        "type": "String",
+        "defaultValue": ""
+      }
+    },
+    "activities": [
+      {
+        "name": "obter_credencial",
+        "type": "IfCondition",
+        "dependsOn": [],
+        "typeProperties": {
+          "expression": {
+            "value": "@equals(pipeline().parameters.config.autenticacao.tipo, 'header_key_vault')",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "name": "ler_segredo_key_vault",
+              "type": "WebActivity",
+              "dependsOn": [],
+              "policy": {
+                "timeout": "0.00:10:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 30,
+                "secureInput": true,
+                "secureOutput": true
+              },
+              "typeProperties": {
+                "method": "GET",
+                "url": {
+                  "value": "@concat(pipeline().parameters.config.autenticacao.key_vault_url, '/secrets/', pipeline().parameters.config.autenticacao.segredo_nome, '?api-version=7.4')",
+                  "type": "Expression"
+                },
+                "httpRequestTimeout": "00:01:00",
+                "authentication": {
+                  "type": "MSI",
+                  "resource": "https://vault.azure.net"
+                },
+                "datasets": [],
+                "linkedServices": []
+              }
+            },
+            {
+              "name": "guardar_cabecalho_auth",
+              "type": "SetVariable",
+              "dependsOn": [
+                {
+                  "activity": "ler_segredo_key_vault",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ],
+              "policy": {
+                "secureOutput": true,
+                "secureInput": true
+              },
+              "typeProperties": {
+                "variableName": "valor_cabecalho_auth",
+                "value": {
+                  "value": "@concat(pipeline().parameters.config.autenticacao.cabecalho_prefixo, activity('ler_segredo_key_vault').output.value)",
+                  "type": "Expression"
+                }
+              }
+            },
+            {
+              "name": "falha_obter_credencial",
+              "type": "Fail",
+              "dependsOn": [
+                {
+                  "activity": "ler_segredo_key_vault",
+                  "dependencyConditions": [
+                    "Failed"
+                  ]
+                }
+              ],
+              "typeProperties": {
+                "message": {
+                  "value": "@concat('Etapa obter_credencial falhou. sistema=', pipeline().parameters.config.sistema, ' endpoint=', pipeline().parameters.endpoint.nome, ' RunId=', pipeline().parameters.run_id)",
+                  "type": "Expression"
+                },
+                "errorCode": "api_rest_credencial_falhou"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "iniciar_corpo_login",
+        "type": "SetVariable",
+        "dependsOn": [
+          {
+            "activity": "obter_credencial",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "secureOutput": true,
+          "secureInput": true
+        },
+        "typeProperties": {
+          "variableName": "corpo_login",
+          "value": {
+            "value": "@pipeline().parameters.config.autenticacao.token_login.corpo_modelo",
+            "type": "Expression"
+          }
+        }
+      },
+      {
+        "name": "ler_segredos_login",
+        "type": "ForEach",
+        "dependsOn": [
+          {
+            "activity": "iniciar_corpo_login",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "isSequential": true,
+          "items": {
+            "value": "@if(equals(pipeline().parameters.config.autenticacao.tipo, 'token_login'), pipeline().parameters.config.autenticacao.token_login.segredos, createArray())",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "name": "ler_segredo_login",
+              "type": "WebActivity",
+              "dependsOn": [],
+              "policy": {
+                "timeout": "0.00:10:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 30,
+                "secureInput": true,
+                "secureOutput": true
+              },
+              "typeProperties": {
+                "method": "GET",
+                "url": {
+                  "value": "@concat(pipeline().parameters.config.autenticacao.key_vault_url, '/secrets/', item().segredo_nome, '?api-version=7.4')",
+                  "type": "Expression"
+                },
+                "httpRequestTimeout": "00:01:00",
+                "authentication": {
+                  "type": "MSI",
+                  "resource": "https://vault.azure.net"
+                },
+                "datasets": [],
+                "linkedServices": []
+              }
+            },
+            {
+              "name": "substituir_segredo_login",
+              "type": "SetVariable",
+              "dependsOn": [
+                {
+                  "activity": "ler_segredo_login",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ],
+              "policy": {
+                "secureOutput": true,
+                "secureInput": true
+              },
+              "typeProperties": {
+                "variableName": "corpo_login_aux",
+                "value": {
+                  "value": "@replace(variables('corpo_login'), concat('{', item().placeholder, '}'), replace(replace(activity('ler_segredo_login').output.value, '\\', '\\\\'), '\"', '\\\"'))",
+                  "type": "Expression"
+                }
+              }
+            },
+            {
+              "name": "atualizar_corpo_login",
+              "type": "SetVariable",
+              "dependsOn": [
+                {
+                  "activity": "substituir_segredo_login",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ],
+              "policy": {
+                "secureOutput": true,
+                "secureInput": true
+              },
+              "typeProperties": {
+                "variableName": "corpo_login",
+                "value": {
+                  "value": "@variables('corpo_login_aux')",
+                  "type": "Expression"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "obter_token",
+        "type": "IfCondition",
+        "dependsOn": [
+          {
+            "activity": "ler_segredos_login",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "expression": {
+            "value": "@equals(pipeline().parameters.config.autenticacao.tipo, 'token_login')",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "name": "chamar_login",
+              "type": "WebActivity",
+              "dependsOn": [],
+              "policy": {
+                "timeout": "0.00:10:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 30,
+                "secureInput": true,
+                "secureOutput": true
+              },
+              "typeProperties": {
+                "method": "POST",
+                "url": {
+                  "value": "@pipeline().parameters.config.autenticacao.token_login.url",
+                  "type": "Expression"
+                },
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "value": "@variables('corpo_login')",
+                  "type": "Expression"
+                },
+                "httpRequestTimeout": "00:01:00"
+              }
+            },
+            {
+              "name": "guardar_token",
+              "type": "SetVariable",
+              "dependsOn": [
+                {
+                  "activity": "chamar_login",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ],
+              "policy": {
+                "secureOutput": true,
+                "secureInput": true
+              },
+              "typeProperties": {
+                "variableName": "valor_cabecalho_auth",
+                "value": {
+                  "value": "@concat(pipeline().parameters.config.autenticacao.cabecalho_prefixo, string(activity('chamar_login').output[pipeline().parameters.config.autenticacao.token_login.campo_token]))",
+                  "type": "Expression"
+                }
+              }
+            },
+            {
+              "name": "falha_obter_token",
+              "type": "Fail",
+              "dependsOn": [
+                {
+                  "activity": "chamar_login",
+                  "dependencyConditions": [
+                    "Failed"
+                  ]
+                }
+              ],
+              "typeProperties": {
+                "message": {
+                  "value": "@concat('Etapa obter_token falhou. sistema=', pipeline().parameters.config.sistema, ' endpoint=', pipeline().parameters.endpoint.nome, ' RunId=', pipeline().parameters.run_id)",
+                  "type": "Expression"
+                },
+                "errorCode": "api_rest_login_falhou"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "validar_paralelismo_detalhe",
+        "type": "IfCondition",
+        "dependsOn": [
+          {
+            "activity": "obter_token",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "expression": {
+            "value": "@not(contains(createArray('sequencial', 'paralelo_baixo', 'paralelo_medio', 'paralelo_alto'), pipeline().parameters.endpoint.detalhe.paralelismo))",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "name": "falha_paralelismo_detalhe",
+              "type": "Fail",
+              "dependsOn": [],
+              "typeProperties": {
+                "message": {
+                  "value": "@concat('Etapa selecionar_paralelismo_detalhe falhou. sistema=', pipeline().parameters.config.sistema, ' endpoint=', pipeline().parameters.endpoint.nome, ' motivo=detalhe.paralelismo_desconhecido RunId=', pipeline().parameters.run_id)",
+                  "type": "Expression"
+                },
+                "errorCode": "api_rest_config_invalida"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "percorrer_itens_sequencial",
+        "type": "ForEach",
+        "dependsOn": [
+          {
+            "activity": "validar_paralelismo_detalhe",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "isSequential": true,
+          "items": {
+            "value": "@if(equals(pipeline().parameters.endpoint.detalhe.paralelismo, 'sequencial'), pipeline().parameters.itens, createArray())",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "name": "copiar_detalhe_sequencial",
+              "type": "Copy",
+              "dependsOn": [],
+              "policy": {
+                "timeout": "0.00:30:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 60,
+                "secureInput": true,
+                "secureOutput": false
+              },
+              "inputs": [
+                {
+                  "referenceName": "ds_api_rest_anonimo",
+                  "type": "DatasetReference",
+                  "parameters": {
+                    "base_url": "@if(empty(pipeline().parameters.endpoint.detalhe.base_url), pipeline().parameters.config.base_url, pipeline().parameters.endpoint.detalhe.base_url)",
+                    "url_relativa": "@replace(pipeline().parameters.endpoint.detalhe.caminho_relativo, '{id}', encodeUriComponent(string(item()[pipeline().parameters.endpoint.detalhe.campo_id])))"
+                  }
+                }
+              ],
+              "outputs": [
+                {
+                  "referenceName": "ADLS_JSON",
+                  "type": "DatasetReference",
+                  "parameters": {
+                    "Container": "@pipeline().parameters.config.landing.container",
+                    "Folder": "@concat(pipeline().parameters.diretorio_detalhe, '/lote=', string(pipeline().parameters.lote))",
+                    "File": "@concat(pipeline().parameters.endpoint.nome, '_', encodeUriComponent(string(item()[pipeline().parameters.endpoint.detalhe.campo_id])), '.json')",
+                    "Encoding": "UTF-8"
+                  }
+                }
+              ],
+              "typeProperties": {
+                "source": {
+                  "type": "RestSource",
+                  "requestMethod": "GET",
+                  "additionalHeaders": {
+                    "value": "@union(pipeline().parameters.endpoint.detalhe.cabecalhos, if(not(equals(pipeline().parameters.config.autenticacao.tipo, 'nenhuma')), json(concat('{\"', replace(replace(pipeline().parameters.config.autenticacao.cabecalho_nome, '\\', '\\\\'), '\"', '\\\"'), '\":\"', replace(replace(variables('valor_cabecalho_auth'), '\\', '\\\\'), '\"', '\\\"'), '\"}')), json('{}')))",
+                    "type": "Expression"
+                  },
+                  "paginationRules": {
+                    "SupportRFC5988": "false"
+                  },
+                  "httpRequestTimeout": {
+                    "value": "@pipeline().parameters.endpoint.detalhe.timeout_requisicao",
+                    "type": "Expression"
+                  },
+                  "requestInterval": {
+                    "value": "@pipeline().parameters.endpoint.detalhe.intervalo_requisicoes",
+                    "type": "Expression"
+                  }
+                },
+                "sink": {
+                  "type": "JsonSink",
+                  "storeSettings": {
+                    "type": "AzureBlobFSWriteSettings"
+                  },
+                  "formatSettings": {
+                    "type": "JsonWriteSettings",
+                    "filePattern": {
+                      "value": "@pipeline().parameters.config.landing.padrao_arquivo_json",
+                      "type": "Expression"
+                    }
+                  }
+                },
+                "enableStaging": false
+              }
+            },
+            {
+              "name": "falha_copiar_detalhe_sequencial",
+              "type": "Fail",
+              "dependsOn": [
+                {
+                  "activity": "copiar_detalhe_sequencial",
+                  "dependencyConditions": [
+                    "Failed"
+                  ]
+                }
+              ],
+              "typeProperties": {
+                "message": {
+                  "value": "@concat('Etapa copiar_detalhe falhou. sistema=', pipeline().parameters.config.sistema, ' endpoint=', pipeline().parameters.endpoint.nome, ' lote=', string(pipeline().parameters.lote), ' id=', string(item()[pipeline().parameters.endpoint.detalhe.campo_id]), ' RunId=', pipeline().parameters.run_id)",
+                  "type": "Expression"
+                },
+                "errorCode": "api_rest_detalhe_copia_falhou"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "percorrer_itens_paralelo_baixo",
+        "type": "ForEach",
+        "dependsOn": [
+          {
+            "activity": "validar_paralelismo_detalhe",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "isSequential": false,
+          "items": {
+            "value": "@if(equals(pipeline().parameters.endpoint.detalhe.paralelismo, 'paralelo_baixo'), pipeline().parameters.itens, createArray())",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "name": "copiar_detalhe_paralelo_baixo",
+              "type": "Copy",
+              "dependsOn": [],
+              "policy": {
+                "timeout": "0.00:30:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 60,
+                "secureInput": true,
+                "secureOutput": false
+              },
+              "inputs": [
+                {
+                  "referenceName": "ds_api_rest_anonimo",
+                  "type": "DatasetReference",
+                  "parameters": {
+                    "base_url": "@if(empty(pipeline().parameters.endpoint.detalhe.base_url), pipeline().parameters.config.base_url, pipeline().parameters.endpoint.detalhe.base_url)",
+                    "url_relativa": "@replace(pipeline().parameters.endpoint.detalhe.caminho_relativo, '{id}', encodeUriComponent(string(item()[pipeline().parameters.endpoint.detalhe.campo_id])))"
+                  }
+                }
+              ],
+              "outputs": [
+                {
+                  "referenceName": "ADLS_JSON",
+                  "type": "DatasetReference",
+                  "parameters": {
+                    "Container": "@pipeline().parameters.config.landing.container",
+                    "Folder": "@concat(pipeline().parameters.diretorio_detalhe, '/lote=', string(pipeline().parameters.lote))",
+                    "File": "@concat(pipeline().parameters.endpoint.nome, '_', encodeUriComponent(string(item()[pipeline().parameters.endpoint.detalhe.campo_id])), '.json')",
+                    "Encoding": "UTF-8"
+                  }
+                }
+              ],
+              "typeProperties": {
+                "source": {
+                  "type": "RestSource",
+                  "requestMethod": "GET",
+                  "additionalHeaders": {
+                    "value": "@union(pipeline().parameters.endpoint.detalhe.cabecalhos, if(not(equals(pipeline().parameters.config.autenticacao.tipo, 'nenhuma')), json(concat('{\"', replace(replace(pipeline().parameters.config.autenticacao.cabecalho_nome, '\\', '\\\\'), '\"', '\\\"'), '\":\"', replace(replace(variables('valor_cabecalho_auth'), '\\', '\\\\'), '\"', '\\\"'), '\"}')), json('{}')))",
+                    "type": "Expression"
+                  },
+                  "paginationRules": {
+                    "SupportRFC5988": "false"
+                  },
+                  "httpRequestTimeout": {
+                    "value": "@pipeline().parameters.endpoint.detalhe.timeout_requisicao",
+                    "type": "Expression"
+                  },
+                  "requestInterval": {
+                    "value": "@pipeline().parameters.endpoint.detalhe.intervalo_requisicoes",
+                    "type": "Expression"
+                  }
+                },
+                "sink": {
+                  "type": "JsonSink",
+                  "storeSettings": {
+                    "type": "AzureBlobFSWriteSettings"
+                  },
+                  "formatSettings": {
+                    "type": "JsonWriteSettings",
+                    "filePattern": {
+                      "value": "@pipeline().parameters.config.landing.padrao_arquivo_json",
+                      "type": "Expression"
+                    }
+                  }
+                },
+                "enableStaging": false
+              }
+            },
+            {
+              "name": "falha_copiar_detalhe_paralelo_baixo",
+              "type": "Fail",
+              "dependsOn": [
+                {
+                  "activity": "copiar_detalhe_paralelo_baixo",
+                  "dependencyConditions": [
+                    "Failed"
+                  ]
+                }
+              ],
+              "typeProperties": {
+                "message": {
+                  "value": "@concat('Etapa copiar_detalhe falhou. sistema=', pipeline().parameters.config.sistema, ' endpoint=', pipeline().parameters.endpoint.nome, ' lote=', string(pipeline().parameters.lote), ' id=', string(item()[pipeline().parameters.endpoint.detalhe.campo_id]), ' RunId=', pipeline().parameters.run_id)",
+                  "type": "Expression"
+                },
+                "errorCode": "api_rest_detalhe_copia_falhou"
+              }
+            }
+          ],
+          "batchCount": 2
+        }
+      },
+      {
+        "name": "percorrer_itens_paralelo_medio",
+        "type": "ForEach",
+        "dependsOn": [
+          {
+            "activity": "validar_paralelismo_detalhe",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "isSequential": false,
+          "items": {
+            "value": "@if(equals(pipeline().parameters.endpoint.detalhe.paralelismo, 'paralelo_medio'), pipeline().parameters.itens, createArray())",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "name": "copiar_detalhe_paralelo_medio",
+              "type": "Copy",
+              "dependsOn": [],
+              "policy": {
+                "timeout": "0.00:30:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 60,
+                "secureInput": true,
+                "secureOutput": false
+              },
+              "inputs": [
+                {
+                  "referenceName": "ds_api_rest_anonimo",
+                  "type": "DatasetReference",
+                  "parameters": {
+                    "base_url": "@if(empty(pipeline().parameters.endpoint.detalhe.base_url), pipeline().parameters.config.base_url, pipeline().parameters.endpoint.detalhe.base_url)",
+                    "url_relativa": "@replace(pipeline().parameters.endpoint.detalhe.caminho_relativo, '{id}', encodeUriComponent(string(item()[pipeline().parameters.endpoint.detalhe.campo_id])))"
+                  }
+                }
+              ],
+              "outputs": [
+                {
+                  "referenceName": "ADLS_JSON",
+                  "type": "DatasetReference",
+                  "parameters": {
+                    "Container": "@pipeline().parameters.config.landing.container",
+                    "Folder": "@concat(pipeline().parameters.diretorio_detalhe, '/lote=', string(pipeline().parameters.lote))",
+                    "File": "@concat(pipeline().parameters.endpoint.nome, '_', encodeUriComponent(string(item()[pipeline().parameters.endpoint.detalhe.campo_id])), '.json')",
+                    "Encoding": "UTF-8"
+                  }
+                }
+              ],
+              "typeProperties": {
+                "source": {
+                  "type": "RestSource",
+                  "requestMethod": "GET",
+                  "additionalHeaders": {
+                    "value": "@union(pipeline().parameters.endpoint.detalhe.cabecalhos, if(not(equals(pipeline().parameters.config.autenticacao.tipo, 'nenhuma')), json(concat('{\"', replace(replace(pipeline().parameters.config.autenticacao.cabecalho_nome, '\\', '\\\\'), '\"', '\\\"'), '\":\"', replace(replace(variables('valor_cabecalho_auth'), '\\', '\\\\'), '\"', '\\\"'), '\"}')), json('{}')))",
+                    "type": "Expression"
+                  },
+                  "paginationRules": {
+                    "SupportRFC5988": "false"
+                  },
+                  "httpRequestTimeout": {
+                    "value": "@pipeline().parameters.endpoint.detalhe.timeout_requisicao",
+                    "type": "Expression"
+                  },
+                  "requestInterval": {
+                    "value": "@pipeline().parameters.endpoint.detalhe.intervalo_requisicoes",
+                    "type": "Expression"
+                  }
+                },
+                "sink": {
+                  "type": "JsonSink",
+                  "storeSettings": {
+                    "type": "AzureBlobFSWriteSettings"
+                  },
+                  "formatSettings": {
+                    "type": "JsonWriteSettings",
+                    "filePattern": {
+                      "value": "@pipeline().parameters.config.landing.padrao_arquivo_json",
+                      "type": "Expression"
+                    }
+                  }
+                },
+                "enableStaging": false
+              }
+            },
+            {
+              "name": "falha_copiar_detalhe_paralelo_medio",
+              "type": "Fail",
+              "dependsOn": [
+                {
+                  "activity": "copiar_detalhe_paralelo_medio",
+                  "dependencyConditions": [
+                    "Failed"
+                  ]
+                }
+              ],
+              "typeProperties": {
+                "message": {
+                  "value": "@concat('Etapa copiar_detalhe falhou. sistema=', pipeline().parameters.config.sistema, ' endpoint=', pipeline().parameters.endpoint.nome, ' lote=', string(pipeline().parameters.lote), ' id=', string(item()[pipeline().parameters.endpoint.detalhe.campo_id]), ' RunId=', pipeline().parameters.run_id)",
+                  "type": "Expression"
+                },
+                "errorCode": "api_rest_detalhe_copia_falhou"
+              }
+            }
+          ],
+          "batchCount": 5
+        }
+      },
+      {
+        "name": "percorrer_itens_paralelo_alto",
+        "type": "ForEach",
+        "dependsOn": [
+          {
+            "activity": "validar_paralelismo_detalhe",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "isSequential": false,
+          "items": {
+            "value": "@if(equals(pipeline().parameters.endpoint.detalhe.paralelismo, 'paralelo_alto'), pipeline().parameters.itens, createArray())",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "name": "copiar_detalhe_paralelo_alto",
+              "type": "Copy",
+              "dependsOn": [],
+              "policy": {
+                "timeout": "0.00:30:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 60,
+                "secureInput": true,
+                "secureOutput": false
+              },
+              "inputs": [
+                {
+                  "referenceName": "ds_api_rest_anonimo",
+                  "type": "DatasetReference",
+                  "parameters": {
+                    "base_url": "@if(empty(pipeline().parameters.endpoint.detalhe.base_url), pipeline().parameters.config.base_url, pipeline().parameters.endpoint.detalhe.base_url)",
+                    "url_relativa": "@replace(pipeline().parameters.endpoint.detalhe.caminho_relativo, '{id}', encodeUriComponent(string(item()[pipeline().parameters.endpoint.detalhe.campo_id])))"
+                  }
+                }
+              ],
+              "outputs": [
+                {
+                  "referenceName": "ADLS_JSON",
+                  "type": "DatasetReference",
+                  "parameters": {
+                    "Container": "@pipeline().parameters.config.landing.container",
+                    "Folder": "@concat(pipeline().parameters.diretorio_detalhe, '/lote=', string(pipeline().parameters.lote))",
+                    "File": "@concat(pipeline().parameters.endpoint.nome, '_', encodeUriComponent(string(item()[pipeline().parameters.endpoint.detalhe.campo_id])), '.json')",
+                    "Encoding": "UTF-8"
+                  }
+                }
+              ],
+              "typeProperties": {
+                "source": {
+                  "type": "RestSource",
+                  "requestMethod": "GET",
+                  "additionalHeaders": {
+                    "value": "@union(pipeline().parameters.endpoint.detalhe.cabecalhos, if(not(equals(pipeline().parameters.config.autenticacao.tipo, 'nenhuma')), json(concat('{\"', replace(replace(pipeline().parameters.config.autenticacao.cabecalho_nome, '\\', '\\\\'), '\"', '\\\"'), '\":\"', replace(replace(variables('valor_cabecalho_auth'), '\\', '\\\\'), '\"', '\\\"'), '\"}')), json('{}')))",
+                    "type": "Expression"
+                  },
+                  "paginationRules": {
+                    "SupportRFC5988": "false"
+                  },
+                  "httpRequestTimeout": {
+                    "value": "@pipeline().parameters.endpoint.detalhe.timeout_requisicao",
+                    "type": "Expression"
+                  },
+                  "requestInterval": {
+                    "value": "@pipeline().parameters.endpoint.detalhe.intervalo_requisicoes",
+                    "type": "Expression"
+                  }
+                },
+                "sink": {
+                  "type": "JsonSink",
+                  "storeSettings": {
+                    "type": "AzureBlobFSWriteSettings"
+                  },
+                  "formatSettings": {
+                    "type": "JsonWriteSettings",
+                    "filePattern": {
+                      "value": "@pipeline().parameters.config.landing.padrao_arquivo_json",
+                      "type": "Expression"
+                    }
+                  }
+                },
+                "enableStaging": false
+              }
+            },
+            {
+              "name": "falha_copiar_detalhe_paralelo_alto",
+              "type": "Fail",
+              "dependsOn": [
+                {
+                  "activity": "copiar_detalhe_paralelo_alto",
+                  "dependencyConditions": [
+                    "Failed"
+                  ]
+                }
+              ],
+              "typeProperties": {
+                "message": {
+                  "value": "@concat('Etapa copiar_detalhe falhou. sistema=', pipeline().parameters.config.sistema, ' endpoint=', pipeline().parameters.endpoint.nome, ' lote=', string(pipeline().parameters.lote), ' id=', string(item()[pipeline().parameters.endpoint.detalhe.campo_id]), ' RunId=', pipeline().parameters.run_id)",
+                  "type": "Expression"
+                },
+                "errorCode": "api_rest_detalhe_copia_falhou"
+              }
+            }
+          ],
+          "batchCount": 10
+        }
+      }
+    ]
+  }
+}

@@ -1,10 +1,23 @@
+# Credenciais e artefatos locais
 .env
 .env.*
+!.env.example
 .azure/
 .databrickscfg
 *.token
-*.key
-*.pfx
-*.p12
 __pycache__/
 .venv/
+*.pyc
+
+# Distribuição gerada a partir das skills organizadas
+dist/
+
+# Credenciais locais e material de chave privada
+.aws/
+.ssh/
+*.pfx
+*.p12
+*.key
+
+# Evidência local de instalação
+/docs/research/plugin-installation.json

@@ -1,0 +1,67 @@
+[
+  {
+    "skill": "databricks-docs",
+    "file": "SKILL.md",
+    "link": "../databricks-mlflow-evaluation/SKILL.md"
+  },
+  {
+    "skill": "databricks-python-sdk",
+    "file": "SKILL.md",
+    "link": "../databricks-vector-search/SKILL.md"
+  },
+  {
+    "skill": "databricks-unity-catalog",
+    "file": "SKILL.md",
+    "link": "../databricks-metric-views/SKILL.md"
+  },
+  {
+    "skill": "databricks-unity-catalog",
+    "file": "SKILL.md",
+    "link": "../databricks-iceberg/SKILL.md"
+  },
+  {
+    "skill": "databricks-unity-catalog",
+    "file": "SKILL.md",
+    "link": "../databricks-ml-training/SKILL.md"
+  },
+  {
+    "skill": "databricks-unity-catalog",
+    "file": "SKILL.md",
+    "link": "../databricks-vector-search/SKILL.md"
+  },
+  {
+    "skill": "databricks-unity-catalog",
+    "file": "SKILL.md",
+    "link": "../databricks-pipelines/SKILL.md"
+  },
+  {
+    "skill": "databricks-unity-catalog",
+    "file": "SKILL.md",
+    "link": "../databricks-jobs/SKILL.md"
+  },
+  {
+    "skill": "databricks-unity-catalog",
+    "file": "SKILL.md",
+    "link": "../databricks-lakeflow-connect/SKILL.md"
+  },
+  {
+    "skill": "databricks-unity-catalog",
+    "file": "SKILL.md",
+    "link": "../databricks-lakebase/SKILL.md"
+  },
+  {
+    "skill": "databricks-unity-catalog",
+    "file": "SKILL.md",
+    "link": "../databricks-ai-functions/SKILL.md"
+  },
+  {
+    "skill": "databricks-unity-catalog",
+    "file": "SKILL.md",
+    "link": "../databricks-aibi-dashboards/SKILL.md"
+  },
+  {
+    "skill": "databricks-unity-catalog",
+    "file": "SKILL.md",
+    "link": "../databricks-synthetic-data-gen/SKILL.md"
+  }
+]

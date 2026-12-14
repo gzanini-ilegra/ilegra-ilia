@@ -1,0 +1,6 @@
+interface:
+  display_name: "ILIA"
+  short_description: "Iniciar trabalho com o contexto do projeto"
+  default_prompt: "Use $ilia para iniciar esta conversa com o contexto TKE e identificar o próximo trabalho."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,204 @@
+{
+  "_comment": "Assunto do pedido -> habilidades a carregar. Fonte única do roteador (scripts/hooks/skill_router.py). Padrões são regex sem distinção de maiúsculas; 'skills' usam o nome da habilidade sem o prefixo do plugin. Um aviso por pedido, só com as habilidades ainda não carregadas na conversa. 'development' reconhece pedido de desenvolvimento: nesse caso o aviso vira obrigação de carregar antes de agir.",
+  "schema_version": 2,
+  "development": "\\b(cri[aeo]r?|crie|criando|desenvolv\\w*|implement\\w*|escrev\\w*|ger[ae]r?|gerando|alter[ae]\\w*|ajust\\w*|corrij\\w*|corrig\\w*|modifi\\w*|refator\\w*|adicion\\w*|inclu[ai]\\w*|mont[ae]r?|constru\\w*|fa[çz]a|fazer|codifi\\w*|programe|migr[ae]r?|otimiz\\w*|create|write|build|fix|add|refactor)\\b",
+  "rules": [
+    {
+      "id": "git",
+      "pattern": "\\b(git|branch(es)?|worktrees?|rebase|cherry-pick|stash)\\b",
+      "skills": [
+        "ilia-isolar-git"
+      ]
+    },
+    {
+      "id": "pyspark",
+      "pattern": "\\b(pyspark|spark|notebooks?|delta|databricks|dataframe|backfill)\\b",
+      "skills": [
+        "databricks-pyspark-batch"
+      ]
+    },
+    {
+      "id": "databricks-plataforma",
+      "pattern": "\\b(clusters?|runtime|dbr|jobs? (do|no) databricks|databricks jobs?|workflows? do databricks|workspace do databricks|secret ?scopes?|dbutils\\.secrets|asset bundles?|databricks bundles?|serverless|instance pools?)\\b",
+      "skills": [
+        "azure-databricks"
+      ]
+    },
+    {
+      "id": "streaming",
+      "pattern": "\\b(streaming|autoloader|auto loader|readstream|writestream)\\b",
+      "skills": [
+        "databricks-spark-structured-streaming"
+      ]
+    },
+    {
+      "id": "unity-catalog",
+      "pattern": "\\b(unity catalog|grants?|catálogo unity|external locations?|tabelas? registradas?)\\b",
+      "skills": [
+        "databricks-unity-catalog"
+      ]
+    },
+    {
+      "id": "dbsql",
+      "pattern": "\\b(sql warehouse|dbsql|databricks sql|materialized view)\\b",
+      "skills": [
+        "databricks-dbsql"
+      ]
+    },
+    {
+      "id": "adf",
+      "pattern": "\\b(adf|data factory|linked ?services?|datasets? do adf|copy activity|atividade de cópia|notebook activity|atividade de notebook|triggers? do adf|pipelines? de (carga|ingest\\w*|dados))\\b",
+      "skills": [
+        "adf-authoring"
+      ]
+    },
+    {
+      "id": "adf-plataforma",
+      "pattern": "\\b(integration runtimes?|shir|self-hosted|ir auto-hospedado|managed (virtual network|vnet)|rede gerenciada do adf|arm templates?|publica(r|ção) (do|no) adf|ci ?/ ?cd do (adf|data factory)|limites? do (adf|data factory))\\b",
+      "skills": [
+        "azure-data-factory"
+      ]
+    },
+    {
+      "id": "adls",
+      "pattern": "\\b(adls|data ?lake|storage account|conta de storage|contêineres?|containers?)\\b",
+      "skills": [
+        "azure-storage"
+      ]
+    },
+    {
+      "id": "synapse",
+      "pattern": "\\b(synapse|serverless sql|sql serverless|openrowset|external tables?|tabelas? externas?|cetas)\\b",
+      "skills": [
+        "synapse-serverless-sql"
+      ]
+    },
+    {
+      "id": "synapse-plataforma",
+      "pattern": "\\b(workspace do synapse|synapse workspace|pools? dedicados?|dedicated sql pool|spark pools?|synapse link|rbac do synapse|ci ?/ ?cd do synapse)\\b",
+      "skills": [
+        "azure-synapse-analytics"
+      ]
+    },
+    {
+      "id": "rd020",
+      "pattern": "\\b(rd ?020|req\\d{4,})\\b",
+      "skills": [
+        "ilia-refinar-rd020"
+      ]
+    },
+    {
+      "id": "nova-carga",
+      "pattern": "\\b(nova carga|carga nova|carga incremental|ingest(ão|ir|ar)|landing|staging|curated)\\b",
+      "skills": [
+        "ilia-engenharia-tke"
+      ]
+    },
+    {
+      "id": "alteracao-carga",
+      "pattern": "\\b(altera(ção|r|ndo)( d[aeo])? (carga|pipeline|notebook)s?|mudar (a|o) (carga|pipeline|notebook)|(pipeline|notebook|carga)s? (que )?(já )?existente|coluna nova|nova coluna|backfill)\\b",
+      "skills": [
+        "ilia-alterar-carga-tke",
+        "ilia-engenharia-tke"
+      ]
+    },
+    {
+      "id": "arquitetura",
+      "pattern": "\\b(arquitetura|camadas|contrato de dados)\\b",
+      "skills": [
+        "ilia-arquitetura-tke"
+      ]
+    },
+    {
+      "id": "falha",
+      "pattern": "\\b(bug|debug|stack ?trace|falhou|falhando|quebrou|erro de ci)\\b",
+      "skills": [
+        "ilia-investigar-falhas"
+      ]
+    },
+    {
+      "id": "sprint",
+      "pattern": "\\b(sprint|backlog|planejamento da sprint)\\b",
+      "skills": [
+        "ilia-planejar-sprint"
+      ]
+    },
+    {
+      "id": "pr-wiki",
+      "pattern": "\\b(pull request|abrir (o )?pr|wiki do devops|azure repos)\\b",
+      "skills": [
+        "ilia-pr-wiki-devops"
+      ]
+    },
+    {
+      "id": "revisao",
+      "pattern": "\\b(revis[ae]r?|review|validar a entrega|critérios de aceite)\\b",
+      "skills": [
+        "ilia-validar-entrega"
+      ]
+    },
+    {
+      "id": "key-vault",
+      "pattern": "\\b(key ?vault|cofre de (chaves|segredos))\\b",
+      "skills": [
+        "azure-key-vault"
+      ]
+    },
+    {
+      "id": "functions",
+      "pattern": "\\b(azure functions?|function app|fun(ção|ções) do azure)\\b",
+      "skills": [
+        "azure-functions"
+      ]
+    },
+    {
+      "id": "logic-apps",
+      "pattern": "\\blogic ?apps?\\b",
+      "skills": [
+        "azure-logic-apps"
+      ]
+    },
+    {
+      "id": "azure-pipelines",
+      "pattern": "\\b(azure pipelines?|pipelines? yaml|ci ?/ ?cd)\\b",
+      "skills": [
+        "azure-pipelines"
+      ]
+    },
+    {
+      "id": "rbac",
+      "pattern": "\\b(rbac|role assignment|atribuição de função|papel do azure)\\b",
+      "skills": [
+        "azure-rbac"
+      ]
+    },
+    {
+      "id": "private-link",
+      "pattern": "\\b(private ?link|private endpoint|endpoint privado)\\b",
+      "skills": [
+        "azure-private-link"
+      ]
+    },
+    {
+      "id": "vnet",
+      "pattern": "\\b(vnet|virtual network|rede virtual|nsg|peering)\\b",
+      "skills": [
+        "azure-virtual-network"
+      ]
+    },
+    {
+      "id": "files",
+      "pattern": "\\b(azure files|file share|compartilhamento de arquivos|file sync)\\b",
+      "skills": [
+        "azure-files"
+      ]
+    },
+    {
+      "id": "agentes",
+      "pattern": "\\b(subagentes?|agentes em paralelo|orquestra(ção|r) de agentes|delegar)\\b",
+      "skills": [
+        "ilia-coordenar-tarefas"
+      ]
+    }
+  ]
+}

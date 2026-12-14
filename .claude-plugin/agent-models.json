@@ -1,0 +1,10 @@
+{
+  "_comment": "Modelo de cada subagente do Claude Code. Valores aceitos: sonnet, opus, haiku, fable, um ID completo (claude-...) ou inherit (usa o modelo da sessao). Papel ausente = modelo da sessao. O build aplica ao gerar agents/*.md.",
+  "models": {
+    "analista-demanda": "sonnet",
+    "arquiteto-integracao": "inherit",
+    "engenheiro-dados": "sonnet",
+    "revisor-tecnico": "inherit",
+    "validador-qualidade": "sonnet"
+  }
+}

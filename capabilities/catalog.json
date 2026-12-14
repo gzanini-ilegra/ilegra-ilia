@@ -1,0 +1,546 @@
+{
+  "schema_version": 1,
+  "status": "installed_locally_verified",
+  "installed_at": "2026-11-06",
+  "installation_scope": "ilia_plugin",
+  "capabilities": [
+    {
+      "id": "azure-data-factory",
+      "provider": "Microsoft",
+      "repository": "https://github.com/MicrosoftDocs/Agent-Skills",
+      "source_path": "skills/azure-data-factory",
+      "revision": "6ecdaf59cde880d0ef3d1715357b6c0b0c6696d8",
+      "modified_upstream_files": true,
+      "installed": true,
+      "status": "installed_locally_verified",
+      "local_entrypoint": "skills/generalistas/azure-data-factory/SKILL.md",
+      "license_ref": [
+        "skills/generalistas/azure-data-factory/upstream-attribution/LICENSE",
+        "skills/generalistas/azure-data-factory/upstream-attribution/LICENSE-CODE"
+      ],
+      "shared_dependencies": [],
+      "client_overlays": [],
+      "limitations": [
+        "Knowledge/reference skill; full documentation requires network. Microsoft Learn MCP is not installed; use the host web retrieval fallback. No Azure operation was tested."
+      ],
+      "host_compatibility": "Bundled SKILL.md in ilia@ilia-local; upstream content and required package-relative references validated. Cloud runtime is not validated.",
+      "category": "generalista"
+    },
+    {
+      "id": "azure-synapse-analytics",
+      "provider": "Microsoft",
+      "repository": "https://github.com/MicrosoftDocs/Agent-Skills",
+      "source_path": "skills/azure-synapse-analytics",
+      "revision": "6ecdaf59cde880d0ef3d1715357b6c0b0c6696d8",
+      "modified_upstream_files": true,
+      "installed": true,
+      "status": "installed_locally_verified",
+      "local_entrypoint": "skills/generalistas/azure-synapse-analytics/SKILL.md",
+      "license_ref": [
+        "skills/generalistas/azure-synapse-analytics/upstream-attribution/LICENSE",
+        "skills/generalistas/azure-synapse-analytics/upstream-attribution/LICENSE-CODE"
+      ],
+      "shared_dependencies": [],
+      "client_overlays": [],
+      "limitations": [
+        "Knowledge/reference skill; full documentation requires network. Microsoft Learn MCP is not installed; use the host web retrieval fallback. No Azure operation was tested."
+      ],
+      "host_compatibility": "Bundled SKILL.md in ilia@ilia-local; upstream content and required package-relative references validated. Cloud runtime is not validated.",
+      "category": "generalista"
+    },
+    {
+      "id": "azure-blob-storage",
+      "provider": "Microsoft",
+      "repository": "https://github.com/MicrosoftDocs/Agent-Skills",
+      "source_path": "skills/azure-blob-storage",
+      "revision": "6ecdaf59cde880d0ef3d1715357b6c0b0c6696d8",
+      "modified_upstream_files": true,
+      "installed": true,
+      "status": "installed_locally_verified",
+      "local_entrypoint": "skills/generalistas/azure-blob-storage/SKILL.md",
+      "license_ref": [
+        "skills/generalistas/azure-blob-storage/upstream-attribution/LICENSE",
+        "skills/generalistas/azure-blob-storage/upstream-attribution/LICENSE-CODE"
+      ],
+      "shared_dependencies": [],
+      "client_overlays": [],
+      "limitations": [
+        "Knowledge/reference skill; full documentation requires network. Microsoft Learn MCP is not installed; use the host web retrieval fallback. No Azure operation was tested."
+      ],
+      "host_compatibility": "Bundled SKILL.md in ilia@ilia-local; upstream content and required package-relative references validated. Cloud runtime is not validated.",
+      "category": "generalista"
+    },
+    {
+      "id": "azure-files",
+      "provider": "Microsoft",
+      "repository": "https://github.com/MicrosoftDocs/Agent-Skills",
+      "source_path": "skills/azure-files",
+      "revision": "6ecdaf59cde880d0ef3d1715357b6c0b0c6696d8",
+      "modified_upstream_files": true,
+      "installed": true,
+      "status": "installed_locally_verified",
+      "local_entrypoint": "skills/generalistas/azure-files/SKILL.md",
+      "license_ref": [
+        "skills/generalistas/azure-files/upstream-attribution/LICENSE",
+        "skills/generalistas/azure-files/upstream-attribution/LICENSE-CODE"
+      ],
+      "shared_dependencies": [],
+      "client_overlays": [],
+      "limitations": [
+        "Knowledge/reference skill; full documentation requires network. Microsoft Learn MCP is not installed; use the host web retrieval fallback. No Azure operation was tested."
+      ],
+      "host_compatibility": "Bundled SKILL.md in ilia@ilia-local; upstream content and required package-relative references validated. Cloud runtime is not validated.",
+      "category": "generalista"
+    },
+    {
+      "id": "azure-databricks",
+      "provider": "Microsoft",
+      "repository": "https://github.com/MicrosoftDocs/Agent-Skills",
+      "source_path": "skills/azure-databricks",
+      "revision": "6ecdaf59cde880d0ef3d1715357b6c0b0c6696d8",
+      "modified_upstream_files": true,
+      "installed": true,
+      "status": "installed_locally_verified",
+      "local_entrypoint": "skills/generalistas/azure-databricks/SKILL.md",
+      "license_ref": [
+        "skills/generalistas/azure-databricks/upstream-attribution/LICENSE",
+        "skills/generalistas/azure-databricks/upstream-attribution/LICENSE-CODE"
+      ],
+      "shared_dependencies": [],
+      "client_overlays": [],
+      "limitations": [
+        "Knowledge/reference skill; full documentation requires network. Microsoft Learn MCP is not installed; use the host web retrieval fallback. No Azure operation was tested."
+      ],
+      "host_compatibility": "Bundled SKILL.md in ilia@ilia-local; upstream content and required package-relative references validated. Cloud runtime is not validated.",
+      "category": "generalista"
+    },
+    {
+      "id": "azure-functions",
+      "provider": "Microsoft",
+      "repository": "https://github.com/MicrosoftDocs/Agent-Skills",
+      "source_path": "skills/azure-functions",
+      "revision": "6ecdaf59cde880d0ef3d1715357b6c0b0c6696d8",
+      "modified_upstream_files": false,
+      "installed": true,
+      "status": "installed_locally_verified",
+      "local_entrypoint": "skills/generalistas/azure-functions/SKILL.md",
+      "license_ref": [
+        "skills/generalistas/azure-functions/upstream-attribution/LICENSE",
+        "skills/generalistas/azure-functions/upstream-attribution/LICENSE-CODE"
+      ],
+      "shared_dependencies": [],
+      "client_overlays": [],
+      "limitations": [
+        "Knowledge/reference skill; full documentation requires network. Microsoft Learn MCP is not installed; use the host web retrieval fallback. No Azure operation was tested."
+      ],
+      "host_compatibility": "Bundled SKILL.md in ilia@ilia-local; upstream content and required package-relative references validated. Cloud runtime is not validated.",
+      "category": "generalista"
+    },
+    {
+      "id": "azure-logic-apps",
+      "provider": "Microsoft",
+      "repository": "https://github.com/MicrosoftDocs/Agent-Skills",
+      "source_path": "skills/azure-logic-apps",
+      "revision": "6ecdaf59cde880d0ef3d1715357b6c0b0c6696d8",
+      "modified_upstream_files": true,
+      "installed": true,
+      "status": "installed_locally_verified",
+      "local_entrypoint": "skills/generalistas/azure-logic-apps/SKILL.md",
+      "license_ref": [
+        "skills/generalistas/azure-logic-apps/upstream-attribution/LICENSE",
+        "skills/generalistas/azure-logic-apps/upstream-attribution/LICENSE-CODE"
+      ],
+      "shared_dependencies": [],
+      "client_overlays": [],
+      "limitations": [
+        "Knowledge/reference skill; full documentation requires network. Microsoft Learn MCP is not installed; use the host web retrieval fallback. No Azure operation was tested."
+      ],
+      "host_compatibility": "Bundled SKILL.md in ilia@ilia-local; upstream content and required package-relative references validated. Cloud runtime is not validated.",
+      "category": "generalista"
+    },
+    {
+      "id": "azure-key-vault",
+      "provider": "Microsoft",
+      "repository": "https://github.com/MicrosoftDocs/Agent-Skills",
+      "source_path": "skills/azure-key-vault",
+      "revision": "6ecdaf59cde880d0ef3d1715357b6c0b0c6696d8",
+      "modified_upstream_files": true,
+      "installed": true,
+      "status": "installed_locally_verified",
+      "local_entrypoint": "skills/generalistas/azure-key-vault/SKILL.md",
+      "license_ref": [
+        "skills/generalistas/azure-key-vault/upstream-attribution/LICENSE",
+        "skills/generalistas/azure-key-vault/upstream-attribution/LICENSE-CODE"
+      ],
+      "shared_dependencies": [],
+      "client_overlays": [],
+      "limitations": [
+        "Knowledge/reference skill; full documentation requires network. Microsoft Learn MCP is not installed; use the host web retrieval fallback. No Azure operation was tested."
+      ],
+      "host_compatibility": "Bundled SKILL.md in ilia@ilia-local; upstream content and required package-relative references validated. Cloud runtime is not validated.",
+      "category": "generalista"
+    },
+    {
+      "id": "azure-devops",
+      "provider": "Microsoft",
+      "repository": "https://github.com/MicrosoftDocs/Agent-Skills",
+      "source_path": "skills/azure-devops",
+      "revision": "6ecdaf59cde880d0ef3d1715357b6c0b0c6696d8",
+      "modified_upstream_files": true,
+      "installed": true,
+      "status": "installed_locally_verified",
+      "local_entrypoint": "skills/generalistas/azure-devops/SKILL.md",
+      "license_ref": [
+        "skills/generalistas/azure-devops/upstream-attribution/LICENSE",
+        "skills/generalistas/azure-devops/upstream-attribution/LICENSE-CODE"
+      ],
+      "shared_dependencies": [],
+      "client_overlays": [],
+      "limitations": [
+        "Knowledge/reference skill; full documentation requires network. Microsoft Learn MCP is not installed; use the host web retrieval fallback. No Azure operation was tested."
+      ],
+      "host_compatibility": "Bundled SKILL.md in ilia@ilia-local; upstream content and required package-relative references validated. Cloud runtime is not validated.",
+      "category": "generalista"
+    },
+    {
+      "id": "azure-repos",
+      "provider": "Microsoft",
+      "repository": "https://github.com/MicrosoftDocs/Agent-Skills",
+      "source_path": "skills/azure-repos",
+      "revision": "6ecdaf59cde880d0ef3d1715357b6c0b0c6696d8",
+      "modified_upstream_files": false,
+      "installed": true,
+      "status": "installed_locally_verified",
+      "local_entrypoint": "skills/generalistas/azure-repos/SKILL.md",
+      "license_ref": [
+        "skills/generalistas/azure-repos/upstream-attribution/LICENSE",
+        "skills/generalistas/azure-repos/upstream-attribution/LICENSE-CODE"
+      ],
+      "shared_dependencies": [],
+      "client_overlays": [],
+      "limitations": [
+        "Knowledge/reference skill; full documentation requires network. Microsoft Learn MCP is not installed; use the host web retrieval fallback. No Azure operation was tested."
+      ],
+      "host_compatibility": "Bundled SKILL.md in ilia@ilia-local; upstream content and required package-relative references validated. Cloud runtime is not validated.",
+      "category": "generalista"
+    },
+    {
+      "id": "azure-pipelines",
+      "provider": "Microsoft",
+      "repository": "https://github.com/MicrosoftDocs/Agent-Skills",
+      "source_path": "skills/azure-pipelines",
+      "revision": "6ecdaf59cde880d0ef3d1715357b6c0b0c6696d8",
+      "modified_upstream_files": true,
+      "installed": true,
+      "status": "installed_locally_verified",
+      "local_entrypoint": "skills/generalistas/azure-pipelines/SKILL.md",
+      "license_ref": [
+        "skills/generalistas/azure-pipelines/upstream-attribution/LICENSE",
+        "skills/generalistas/azure-pipelines/upstream-attribution/LICENSE-CODE"
+      ],
+      "shared_dependencies": [],
+      "client_overlays": [],
+      "limitations": [
+        "Knowledge/reference skill; full documentation requires network. Microsoft Learn MCP is not installed; use the host web retrieval fallback. No Azure operation was tested."
+      ],
+      "host_compatibility": "Bundled SKILL.md in ilia@ilia-local; upstream content and required package-relative references validated. Cloud runtime is not validated.",
+      "category": "generalista"
+    },
+    {
+      "id": "azure-rbac",
+      "provider": "Microsoft",
+      "repository": "https://github.com/MicrosoftDocs/Agent-Skills",
+      "source_path": "skills/azure-rbac",
+      "revision": "6ecdaf59cde880d0ef3d1715357b6c0b0c6696d8",
+      "modified_upstream_files": true,
+      "installed": true,
+      "status": "installed_locally_verified",
+      "local_entrypoint": "skills/generalistas/azure-rbac/SKILL.md",
+      "license_ref": [
+        "skills/generalistas/azure-rbac/upstream-attribution/LICENSE",
+        "skills/generalistas/azure-rbac/upstream-attribution/LICENSE-CODE"
+      ],
+      "shared_dependencies": [],
+      "client_overlays": [],
+      "limitations": [
+        "Knowledge/reference skill; full documentation requires network. Microsoft Learn MCP is not installed; use the host web retrieval fallback. No Azure operation was tested."
+      ],
+      "host_compatibility": "Bundled SKILL.md in ilia@ilia-local; upstream content and required package-relative references validated. Cloud runtime is not validated.",
+      "category": "generalista"
+    },
+    {
+      "id": "azure-private-link",
+      "provider": "Microsoft",
+      "repository": "https://github.com/MicrosoftDocs/Agent-Skills",
+      "source_path": "skills/azure-private-link",
+      "revision": "6ecdaf59cde880d0ef3d1715357b6c0b0c6696d8",
+      "modified_upstream_files": false,
+      "installed": true,
+      "status": "installed_locally_verified",
+      "local_entrypoint": "skills/generalistas/azure-private-link/SKILL.md",
+      "license_ref": [
+        "skills/generalistas/azure-private-link/upstream-attribution/LICENSE",
+        "skills/generalistas/azure-private-link/upstream-attribution/LICENSE-CODE"
+      ],
+      "shared_dependencies": [],
+      "client_overlays": [],
+      "limitations": [
+        "Knowledge/reference skill; full documentation requires network. Microsoft Learn MCP is not installed; use the host web retrieval fallback. No Azure operation was tested."
+      ],
+      "host_compatibility": "Bundled SKILL.md in ilia@ilia-local; upstream content and required package-relative references validated. Cloud runtime is not validated.",
+      "category": "generalista"
+    },
+    {
+      "id": "azure-virtual-network",
+      "provider": "Microsoft",
+      "repository": "https://github.com/MicrosoftDocs/Agent-Skills",
+      "source_path": "skills/azure-virtual-network",
+      "revision": "6ecdaf59cde880d0ef3d1715357b6c0b0c6696d8",
+      "modified_upstream_files": true,
+      "installed": true,
+      "status": "installed_locally_verified",
+      "local_entrypoint": "skills/generalistas/azure-virtual-network/SKILL.md",
+      "license_ref": [
+        "skills/generalistas/azure-virtual-network/upstream-attribution/LICENSE",
+        "skills/generalistas/azure-virtual-network/upstream-attribution/LICENSE-CODE"
+      ],
+      "shared_dependencies": [],
+      "client_overlays": [],
+      "limitations": [
+        "Knowledge/reference skill; full documentation requires network. Microsoft Learn MCP is not installed; use the host web retrieval fallback. No Azure operation was tested."
+      ],
+      "host_compatibility": "Bundled SKILL.md in ilia@ilia-local; upstream content and required package-relative references validated. Cloud runtime is not validated.",
+      "category": "generalista"
+    },
+    {
+      "id": "azure-storage",
+      "provider": "Microsoft",
+      "repository": "https://github.com/microsoft/azure-skills",
+      "source_path": "skills/azure-storage",
+      "revision": "f5ae01d7d0d790528b336431d78e4063397505f5",
+      "modified_upstream_files": false,
+      "installed": true,
+      "status": "installed_locally_verified",
+      "local_entrypoint": "skills/generalistas/azure-storage/SKILL.md",
+      "license_ref": [
+        "skills/generalistas/azure-storage/upstream-attribution/LICENSE"
+      ],
+      "shared_dependencies": [],
+      "client_overlays": [],
+      "limitations": [
+        "Azure MCP is optional and not configured by this installation; Azure CLI/SDK fallback is documented upstream."
+      ],
+      "host_compatibility": "Bundled SKILL.md in ilia@ilia-local; upstream content and required package-relative references validated. Cloud runtime is not validated.",
+      "category": "generalista"
+    },
+    {
+      "id": "databricks-core",
+      "provider": "Databricks",
+      "repository": "https://github.com/databricks/databricks-agent-skills",
+      "source_path": "plugins/databricks/codex/skills/databricks-core",
+      "revision": "11e8e824becc0b4fdcbcb97d3ae5fcf716c320da",
+      "modified_upstream_files": false,
+      "installed": true,
+      "status": "installed_locally_verified",
+      "local_entrypoint": "skills/generalistas/databricks-core/SKILL.md",
+      "license_ref": [
+        "skills/generalistas/databricks-core/upstream-attribution/LICENSE",
+        "skills/generalistas/databricks-core/upstream-attribution/NOTICE"
+      ],
+      "shared_dependencies": [],
+      "client_overlays": [],
+      "limitations": [
+        "CLI/SDK operations require compatible tool versions and an explicitly selected profile. Optional related skills for other Databricks products are not enabled. No workspace operation was tested."
+      ],
+      "host_compatibility": "Bundled SKILL.md in ilia@ilia-local; upstream content and required package-relative references validated. Cloud runtime is not validated.",
+      "category": "generalista"
+    },
+    {
+      "id": "databricks-docs",
+      "provider": "Databricks",
+      "repository": "https://github.com/databricks/databricks-agent-skills",
+      "source_path": "plugins/databricks/codex/skills/databricks-docs",
+      "revision": "11e8e824becc0b4fdcbcb97d3ae5fcf716c320da",
+      "modified_upstream_files": false,
+      "installed": true,
+      "status": "installed_locally_verified",
+      "local_entrypoint": "skills/generalistas/databricks-docs/SKILL.md",
+      "license_ref": [
+        "skills/generalistas/databricks-docs/upstream-attribution/LICENSE",
+        "skills/generalistas/databricks-docs/upstream-attribution/NOTICE"
+      ],
+      "shared_dependencies": [],
+      "client_overlays": [],
+      "limitations": [
+        "CLI/SDK operations require compatible tool versions and an explicitly selected profile. Optional related skills for other Databricks products are not enabled. No workspace operation was tested."
+      ],
+      "host_compatibility": "Bundled SKILL.md in ilia@ilia-local; upstream content and required package-relative references validated. Cloud runtime is not validated.",
+      "category": "generalista"
+    },
+    {
+      "id": "databricks-python-sdk",
+      "provider": "Databricks",
+      "repository": "https://github.com/databricks/databricks-agent-skills",
+      "source_path": "plugins/databricks/codex/skills/databricks-python-sdk",
+      "revision": "11e8e824becc0b4fdcbcb97d3ae5fcf716c320da",
+      "modified_upstream_files": false,
+      "installed": true,
+      "status": "installed_locally_verified",
+      "local_entrypoint": "skills/generalistas/databricks-python-sdk/SKILL.md",
+      "license_ref": [
+        "skills/generalistas/databricks-python-sdk/upstream-attribution/LICENSE",
+        "skills/generalistas/databricks-python-sdk/upstream-attribution/NOTICE"
+      ],
+      "shared_dependencies": [],
+      "client_overlays": [],
+      "limitations": [
+        "CLI/SDK operations require compatible tool versions and an explicitly selected profile. Optional related skills for other Databricks products are not enabled. No workspace operation was tested."
+      ],
+      "host_compatibility": "Bundled SKILL.md in ilia@ilia-local; upstream content and required package-relative references validated. Cloud runtime is not validated.",
+      "category": "generalista"
+    },
+    {
+      "id": "databricks-dbsql",
+      "provider": "Databricks",
+      "repository": "https://github.com/databricks/databricks-agent-skills",
+      "source_path": "plugins/databricks/codex/skills/databricks-dbsql",
+      "revision": "11e8e824becc0b4fdcbcb97d3ae5fcf716c320da",
+      "modified_upstream_files": false,
+      "installed": true,
+      "status": "installed_locally_verified",
+      "local_entrypoint": "skills/generalistas/databricks-dbsql/SKILL.md",
+      "license_ref": [
+        "skills/generalistas/databricks-dbsql/upstream-attribution/LICENSE",
+        "skills/generalistas/databricks-dbsql/upstream-attribution/NOTICE"
+      ],
+      "shared_dependencies": [],
+      "client_overlays": [],
+      "limitations": [
+        "CLI/SDK operations require compatible tool versions and an explicitly selected profile. Optional related skills for other Databricks products are not enabled. No workspace operation was tested."
+      ],
+      "host_compatibility": "Bundled SKILL.md in ilia@ilia-local; upstream content and required package-relative references validated. Cloud runtime is not validated.",
+      "category": "generalista"
+    },
+    {
+      "id": "databricks-unity-catalog",
+      "provider": "Databricks",
+      "repository": "https://github.com/databricks/databricks-agent-skills",
+      "source_path": "plugins/databricks/codex/skills/databricks-unity-catalog",
+      "revision": "11e8e824becc0b4fdcbcb97d3ae5fcf716c320da",
+      "modified_upstream_files": false,
+      "installed": true,
+      "status": "installed_locally_verified",
+      "local_entrypoint": "skills/generalistas/databricks-unity-catalog/SKILL.md",
+      "license_ref": [
+        "skills/generalistas/databricks-unity-catalog/upstream-attribution/LICENSE",
+        "skills/generalistas/databricks-unity-catalog/upstream-attribution/NOTICE"
+      ],
+      "shared_dependencies": [],
+      "client_overlays": [],
+      "limitations": [
+        "CLI/SDK operations require compatible tool versions and an explicitly selected profile. Optional related skills for other Databricks products are not enabled. No workspace operation was tested."
+      ],
+      "host_compatibility": "Bundled SKILL.md in ilia@ilia-local; upstream content and required package-relative references validated. Cloud runtime is not validated.",
+      "category": "generalista"
+    },
+    {
+      "id": "databricks-spark-structured-streaming",
+      "provider": "Databricks",
+      "repository": "https://github.com/databricks/databricks-agent-skills",
+      "source_path": "plugins/databricks/codex/skills/databricks-spark-structured-streaming",
+      "revision": "11e8e824becc0b4fdcbcb97d3ae5fcf716c320da",
+      "modified_upstream_files": false,
+      "installed": true,
+      "status": "installed_locally_verified",
+      "local_entrypoint": "skills/generalistas/databricks-spark-structured-streaming/SKILL.md",
+      "license_ref": [
+        "skills/generalistas/databricks-spark-structured-streaming/upstream-attribution/LICENSE",
+        "skills/generalistas/databricks-spark-structured-streaming/upstream-attribution/NOTICE"
+      ],
+      "shared_dependencies": [],
+      "client_overlays": [],
+      "limitations": [
+        "CLI/SDK operations require compatible tool versions and an explicitly selected profile. Optional related skills for other Databricks products are not enabled. No workspace operation was tested."
+      ],
+      "host_compatibility": "Bundled SKILL.md in ilia@ilia-local; upstream content and required package-relative references validated. Cloud runtime is not validated.",
+      "category": "generalista"
+    },
+    {
+      "id": "dispatching-parallel-agents",
+      "provider": "obra / Superpowers (community, MIT)",
+      "category": "metodologia_terceiro",
+      "repository": "https://github.com/obra/superpowers",
+      "revision": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "source_path": "skills/dispatching-parallel-agents",
+      "modified_upstream_files": false,
+      "installed": true,
+      "status": "installed_locally_verified",
+      "local_entrypoint": "skills/generalistas/dispatching-parallel-agents/SKILL.md",
+      "license_ref": [
+        "skills/generalistas/dispatching-parallel-agents/upstream-attribution/LICENSE"
+      ],
+      "shared_dependencies": [],
+      "client_overlays": [],
+      "limitations": [
+        "Use for independent tasks without shared state. ILIA coordination selects whether parallelism is worth its overhead; host capabilities and higher-priority policies still apply. No hooks/framework installed."
+      ]
+    },
+    {
+      "id": "databricks-pyspark-batch",
+      "provider": "ILIA (curadoria de fontes oficiais Apache/Python/Databricks/Delta)",
+      "category": "generalista_curada",
+      "repository": null,
+      "revision": null,
+      "source_path": null,
+      "modified_upstream_files": false,
+      "installed": true,
+      "status": "local_curated_skill",
+      "local_entrypoint": "skills/generalistas/databricks-pyspark-batch/SKILL.md",
+      "license_ref": [],
+      "shared_dependencies": [],
+      "client_overlays": [],
+      "sources_ref": "skills/generalistas/databricks-pyspark-batch/references/sources.md",
+      "limitations": [
+        "Sintese propria; nao e skill oficial de fornecedor. Referencias vivas, sem codigo upstream importado. Sem benchmark, execucao cloud ou instalacao de runtime."
+      ]
+    },
+    {
+      "id": "adf-authoring",
+      "provider": "ILIA (curadoria da documentacao oficial Microsoft Learn - Azure Data Factory)",
+      "category": "generalista_curada",
+      "repository": null,
+      "revision": null,
+      "source_path": null,
+      "modified_upstream_files": false,
+      "installed": true,
+      "status": "local_curated_skill",
+      "local_entrypoint": "skills/generalistas/adf-authoring/SKILL.md",
+      "license_ref": [],
+      "shared_dependencies": [],
+      "client_overlays": [],
+      "sources_ref": "skills/generalistas/adf-authoring/references/sources.md",
+      "limitations": [
+        "Sintese propria; nao e skill oficial de fornecedor. Referencias vivas, sem codigo upstream importado. Cobre autoria de JSON (pipeline, dataset, linked service, trigger, Copy, Databricks Notebook, retry/timeout, falha); IR/SHIR, rede, CI/CD e limites seguem no indice azure-data-factory. Sem publicacao, execucao ou permissao comprovadas."
+      ]
+    },
+    {
+      "id": "synapse-serverless-sql",
+      "provider": "ILIA (curadoria da documentacao oficial Microsoft Learn - Synapse serverless SQL)",
+      "category": "generalista_curada",
+      "repository": null,
+      "revision": null,
+      "source_path": null,
+      "modified_upstream_files": false,
+      "installed": true,
+      "status": "local_curated_skill",
+      "local_entrypoint": "skills/generalistas/synapse-serverless-sql/SKILL.md",
+      "license_ref": [],
+      "shared_dependencies": [],
+      "client_overlays": [],
+      "sources_ref": "skills/generalistas/synapse-serverless-sql/references/sources.md",
+      "limitations": [
+        "Sintese propria; nao e skill oficial de fornecedor. Referencias vivas, sem codigo upstream importado. Cobre views sobre Delta/Parquet, external tables Parquet, credenciais, tipos e custo no serverless; workspace, rede, pools dedicados e CI/CD seguem no indice azure-synapse-analytics. Sem execucao ou permissao comprovadas."
+      ]
+    }
+  ]
+}

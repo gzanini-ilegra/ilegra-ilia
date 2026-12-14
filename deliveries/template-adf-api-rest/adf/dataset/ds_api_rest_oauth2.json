@@ -1,0 +1,50 @@
+{
+  "name": "ds_api_rest_oauth2",
+  "properties": {
+    "folder": {
+      "name": "Templates/API REST"
+    },
+    "type": "RestResource",
+    "annotations": [
+      "template_api_rest"
+    ],
+    "linkedServiceName": {
+      "referenceName": "ls_api_rest_oauth2",
+      "type": "LinkedServiceReference",
+      "parameters": {
+        "base_url": "@dataset().base_url",
+        "token_endpoint": "@dataset().token_endpoint",
+        "client_id": "@dataset().client_id",
+        "segredo_client_nome": "@dataset().segredo_client_nome",
+        "escopo": "@dataset().escopo"
+      }
+    },
+    "parameters": {
+      "base_url": {
+        "type": "String"
+      },
+      "url_relativa": {
+        "type": "String"
+      },
+      "token_endpoint": {
+        "type": "String"
+      },
+      "client_id": {
+        "type": "String"
+      },
+      "segredo_client_nome": {
+        "type": "String"
+      },
+      "escopo": {
+        "type": "String"
+      }
+    },
+    "typeProperties": {
+      "relativeUrl": {
+        "value": "@dataset().url_relativa",
+        "type": "Expression"
+      }
+    },
+    "schema": []
+  }
+}

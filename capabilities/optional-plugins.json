@@ -1,0 +1,20 @@
+{
+  "_comment": "Habilidades oficiais que saem do plugin principal 'ilia' e vão para plugins opcionais. Motivo: o catálogo de habilidades do Claude Code tem limite de tamanho, e as descrições longas destas habilidades, raras nas demandas TKE, empurravam para fora as descrições das habilidades ilia-*. Os arquivos continuam em skills/generalistas e no upstream.lock; só o empacotamento muda. Instale com: python scripts/install_ilia.py --host <host> --extras",
+  "schema_version": 1,
+  "plugins": [
+    {
+      "name": "ilia-azure-extras",
+      "description": "Habilidades oficiais Microsoft para serviços Azure auxiliares, fora do fluxo de dados TKE: Functions, Logic Apps, Key Vault, Pipelines, RBAC, Private Link, Virtual Network e Files.",
+      "skills": [
+        "azure-files",
+        "azure-functions",
+        "azure-key-vault",
+        "azure-logic-apps",
+        "azure-pipelines",
+        "azure-private-link",
+        "azure-rbac",
+        "azure-virtual-network"
+      ]
+    }
+  ]
+}

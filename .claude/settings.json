@@ -1,0 +1,68 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/scripts/hooks/skill_router.py\"",
+            "timeout": 10,
+            "statusMessage": "Indicando habilidades do assunto"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/scripts/hooks/require_skills.py\"",
+            "timeout": 15,
+            "statusMessage": "Conferindo habilidades do recurso"
+          },
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/scripts/hooks/guard_git.py\"",
+            "timeout": 10,
+            "statusMessage": "Conferindo branch a partir da main"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/scripts/hooks/guard_git.py\"",
+            "timeout": 10,
+            "statusMessage": "Conferindo habilidade de Git"
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Grep|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/scripts/hooks/guard_data_access.py\"",
+            "timeout": 10,
+            "statusMessage": "Conferindo acesso a dados"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/scripts/hooks/guard_destructive.py\"",
+            "timeout": 10,
+            "statusMessage": "Conferindo escopo de escrita da tarefa"
+          }
+        ]
+      }
+    ]
+  }
+}

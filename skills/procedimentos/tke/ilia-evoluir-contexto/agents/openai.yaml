@@ -1,0 +1,6 @@
+interface:
+  display_name: "ILIA Evoluir Contexto"
+  short_description: "Registrar aprendizados e evoluir habilidades do cliente"
+  default_prompt: "Use $ilia-evoluir-contexto para registrar este aprendizado com sua fonte e ajustar o procedimento pertinente."
+policy:
+  allow_implicit_invocation: true

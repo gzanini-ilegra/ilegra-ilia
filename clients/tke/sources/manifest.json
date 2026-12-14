@@ -1,0 +1,16 @@
+{
+  "client_id": "tke",
+  "primary_standard": "../standards/guia-resumo.md",
+  "files": [
+    {
+      "file": "Fluxo parte 2 - Da sprint à publicação.pdf",
+      "sha256": "3521b23ff570a051314e9e85a56674c4f4c396e875ebbaabceafb20f37203111",
+      "role": "reference"
+    },
+    {
+      "file": "Project_Name - TKE RD020 - New Template 2026.docx",
+      "sha256": "0d592ff0cbc81dad2f2f80029250c124c5a298105fffa3660aad51054a769b2b",
+      "role": "reference"
+    }
+  ]
+}

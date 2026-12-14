@@ -1,0 +1,411 @@
+{
+  "name": "pl_api_rest_orquestrador",
+  "properties": {
+    "folder": {
+      "name": "Templates/API REST"
+    },
+    "description": "Template: le o config da API em 05-system/pipeline_config, filtra endpoints e chama pl_api_rest_endpoint por endpoint com o paralelismo do config. ADF so ingere.",
+    "annotations": [
+      "template_api_rest"
+    ],
+    "parameters": {
+      "config_nome": {
+        "type": "String",
+        "defaultValue": ""
+      },
+      "janela_inicio": {
+        "type": "String",
+        "defaultValue": ""
+      },
+      "janela_fim": {
+        "type": "String",
+        "defaultValue": ""
+      },
+      "data_referencia": {
+        "type": "String",
+        "defaultValue": ""
+      },
+      "endpoints_filtro": {
+        "type": "String",
+        "defaultValue": ""
+      },
+      "executar_staging": {
+        "type": "Bool",
+        "defaultValue": true
+      }
+    },
+    "variables": {
+      "data_referencia_efetiva": {
+        "type": "String",
+        "defaultValue": ""
+      }
+    },
+    "activities": [
+      {
+        "name": "ler_config",
+        "type": "Lookup",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.00:10:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "JsonSource",
+            "storeSettings": {
+              "type": "AzureBlobFSReadSettings",
+              "recursive": false
+            },
+            "formatSettings": {
+              "type": "JsonReadSettings"
+            }
+          },
+          "dataset": {
+            "referenceName": "ADLS_JSON",
+            "type": "DatasetReference",
+            "parameters": {
+              "Container": "05-system",
+              "Folder": "pipeline_config",
+              "File": "@concat(if(empty(pipeline().parameters.config_nome), pipeline().Pipeline, pipeline().parameters.config_nome), '.json')",
+              "Encoding": "UTF-8"
+            }
+          },
+          "firstRowOnly": true
+        }
+      },
+      {
+        "name": "validar_config",
+        "type": "IfCondition",
+        "dependsOn": [
+          {
+            "activity": "ler_config",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "expression": {
+            "value": "@not(and(contains(activity('ler_config').output.firstRow, 'sistema'), and(contains(activity('ler_config').output.firstRow, 'base_url'), and(contains(activity('ler_config').output.firstRow, 'autenticacao'), and(contains(activity('ler_config').output.firstRow, 'landing'), and(contains(activity('ler_config').output.firstRow, 'paralelismo'), contains(activity('ler_config').output.firstRow, 'endpoints')))))))",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "name": "falha_config_invalida",
+              "type": "Fail",
+              "dependsOn": [],
+              "typeProperties": {
+                "message": {
+                  "value": "@concat('Etapa validar_config falhou: config sem chave obrigatoria (sistema, base_url, autenticacao, landing, paralelismo, endpoints). RunId=', pipeline().RunId)",
+                  "type": "Expression"
+                },
+                "errorCode": "api_rest_config_invalida"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "definir_data_referencia",
+        "type": "SetVariable",
+        "dependsOn": [
+          {
+            "activity": "validar_config",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "variableName": "data_referencia_efetiva",
+          "value": {
+            "value": "@if(empty(pipeline().parameters.data_referencia), convertTimeZone(pipeline().TriggerTime, 'UTC', 'E. South America Standard Time', 'yyyy-MM-dd'), pipeline().parameters.data_referencia)",
+            "type": "Expression"
+          }
+        }
+      },
+      {
+        "name": "filtrar_endpoints",
+        "type": "Filter",
+        "dependsOn": [
+          {
+            "activity": "validar_config",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "items": {
+            "value": "@activity('ler_config').output.firstRow.endpoints",
+            "type": "Expression"
+          },
+          "condition": {
+            "value": "@and(equals(item().ativo, true), or(empty(pipeline().parameters.endpoints_filtro), contains(concat(',', replace(pipeline().parameters.endpoints_filtro, ' ', ''), ','), concat(',', item().nome, ','))))",
+            "type": "Expression"
+          }
+        }
+      },
+      {
+        "name": "validar_endpoints_selecionados",
+        "type": "IfCondition",
+        "dependsOn": [
+          {
+            "activity": "filtrar_endpoints",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "expression": {
+            "value": "@equals(length(activity('filtrar_endpoints').output.Value), 0)",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "name": "falha_nenhum_endpoint",
+              "type": "Fail",
+              "dependsOn": [],
+              "typeProperties": {
+                "message": {
+                  "value": "@concat('Etapa validar_endpoints_selecionados falhou: nenhum endpoint ativo/selecionado. RunId=', pipeline().RunId)",
+                  "type": "Expression"
+                },
+                "errorCode": "api_rest_sem_endpoint"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "validar_paralelismo",
+        "type": "IfCondition",
+        "dependsOn": [
+          {
+            "activity": "validar_endpoints_selecionados",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          },
+          {
+            "activity": "definir_data_referencia",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "expression": {
+            "value": "@not(contains(createArray('sequencial', 'paralelo_baixo', 'paralelo_medio', 'paralelo_alto'), string(activity('ler_config').output.firstRow.paralelismo.modo)))",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "name": "falha_paralelismo_desconhecido",
+              "type": "Fail",
+              "dependsOn": [],
+              "typeProperties": {
+                "message": {
+                  "value": "@concat('Etapa selecionar_paralelismo falhou: modo de paralelismo desconhecido. RunId=', pipeline().RunId)",
+                  "type": "Expression"
+                },
+                "errorCode": "api_rest_config_invalida"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "percorrer_endpoints_sequencial",
+        "type": "ForEach",
+        "dependsOn": [
+          {
+            "activity": "validar_paralelismo",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "isSequential": true,
+          "items": {
+            "value": "@if(equals(string(activity('ler_config').output.firstRow.paralelismo.modo), 'sequencial'), activity('filtrar_endpoints').output.Value, createArray())",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "name": "executar_endpoint_sequencial",
+              "type": "ExecutePipeline",
+              "dependsOn": [],
+              "policy": {
+                "secureInput": false
+              },
+              "typeProperties": {
+                "pipeline": {
+                  "referenceName": "pl_api_rest_endpoint",
+                  "type": "PipelineReference"
+                },
+                "waitOnCompletion": true,
+                "parameters": {
+                  "config": "@activity('ler_config').output.firstRow",
+                  "endpoint": "@item()",
+                  "janela_inicio": "@pipeline().parameters.janela_inicio",
+                  "janela_fim": "@pipeline().parameters.janela_fim",
+                  "data_referencia": "@variables('data_referencia_efetiva')",
+                  "run_id": "@pipeline().RunId",
+                  "executar_staging": "@pipeline().parameters.executar_staging"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "percorrer_endpoints_paralelo_baixo",
+        "type": "ForEach",
+        "dependsOn": [
+          {
+            "activity": "validar_paralelismo",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "isSequential": false,
+          "items": {
+            "value": "@if(equals(string(activity('ler_config').output.firstRow.paralelismo.modo), 'paralelo_baixo'), activity('filtrar_endpoints').output.Value, createArray())",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "name": "executar_endpoint_paralelo_baixo",
+              "type": "ExecutePipeline",
+              "dependsOn": [],
+              "policy": {
+                "secureInput": false
+              },
+              "typeProperties": {
+                "pipeline": {
+                  "referenceName": "pl_api_rest_endpoint",
+                  "type": "PipelineReference"
+                },
+                "waitOnCompletion": true,
+                "parameters": {
+                  "config": "@activity('ler_config').output.firstRow",
+                  "endpoint": "@item()",
+                  "janela_inicio": "@pipeline().parameters.janela_inicio",
+                  "janela_fim": "@pipeline().parameters.janela_fim",
+                  "data_referencia": "@variables('data_referencia_efetiva')",
+                  "run_id": "@pipeline().RunId",
+                  "executar_staging": "@pipeline().parameters.executar_staging"
+                }
+              }
+            }
+          ],
+          "batchCount": 2
+        }
+      },
+      {
+        "name": "percorrer_endpoints_paralelo_medio",
+        "type": "ForEach",
+        "dependsOn": [
+          {
+            "activity": "validar_paralelismo",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "isSequential": false,
+          "items": {
+            "value": "@if(equals(string(activity('ler_config').output.firstRow.paralelismo.modo), 'paralelo_medio'), activity('filtrar_endpoints').output.Value, createArray())",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "name": "executar_endpoint_paralelo_medio",
+              "type": "ExecutePipeline",
+              "dependsOn": [],
+              "policy": {
+                "secureInput": false
+              },
+              "typeProperties": {
+                "pipeline": {
+                  "referenceName": "pl_api_rest_endpoint",
+                  "type": "PipelineReference"
+                },
+                "waitOnCompletion": true,
+                "parameters": {
+                  "config": "@activity('ler_config').output.firstRow",
+                  "endpoint": "@item()",
+                  "janela_inicio": "@pipeline().parameters.janela_inicio",
+                  "janela_fim": "@pipeline().parameters.janela_fim",
+                  "data_referencia": "@variables('data_referencia_efetiva')",
+                  "run_id": "@pipeline().RunId",
+                  "executar_staging": "@pipeline().parameters.executar_staging"
+                }
+              }
+            }
+          ],
+          "batchCount": 5
+        }
+      },
+      {
+        "name": "percorrer_endpoints_paralelo_alto",
+        "type": "ForEach",
+        "dependsOn": [
+          {
+            "activity": "validar_paralelismo",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "isSequential": false,
+          "items": {
+            "value": "@if(equals(string(activity('ler_config').output.firstRow.paralelismo.modo), 'paralelo_alto'), activity('filtrar_endpoints').output.Value, createArray())",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "name": "executar_endpoint_paralelo_alto",
+              "type": "ExecutePipeline",
+              "dependsOn": [],
+              "policy": {
+                "secureInput": false
+              },
+              "typeProperties": {
+                "pipeline": {
+                  "referenceName": "pl_api_rest_endpoint",
+                  "type": "PipelineReference"
+                },
+                "waitOnCompletion": true,
+                "parameters": {
+                  "config": "@activity('ler_config').output.firstRow",
+                  "endpoint": "@item()",
+                  "janela_inicio": "@pipeline().parameters.janela_inicio",
+                  "janela_fim": "@pipeline().parameters.janela_fim",
+                  "data_referencia": "@variables('data_referencia_efetiva')",
+                  "run_id": "@pipeline().RunId",
+                  "executar_staging": "@pipeline().parameters.executar_staging"
+                }
+              }
+            }
+          ],
+          "batchCount": 10
+        }
+      }
+    ]
+  }
+}

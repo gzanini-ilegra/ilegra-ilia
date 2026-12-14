@@ -1,0 +1,4 @@
+interface:
+  display_name: "Coordenar agentes e contexto"
+  short_description: "Avalie complexidade, selecione contexto mínimo e coordene tar."
+  default_prompt: "Use $ilia-coordenar-tarefas para coordenar agentes e contexto."

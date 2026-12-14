@@ -1,0 +1,6 @@
+interface:
+  display_name: "ILIA Engenharia TKE"
+  short_description: "Conduzir cargas e alterações conforme o padrão TKE"
+  default_prompt: "Use $ilia-engenharia-tke para conduzir esta alteração com contratos, testes e evidências."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,28 @@
+{
+  "name": "ilia",
+  "version": "0.7.2",
+  "description": "Habilidades oficiais Azure, Databricks e Synapse com contextos TKE separados.",
+  "author": {
+    "name": "Projeto ILIA"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "ILIA",
+    "shortDescription": "Engenharia de dados com contexto e padrões do cliente",
+    "longDescription": "Refine RD020, planeje e desenvolva soluções Azure, Databricks e Synapse com habilidades contextuais TKE e capacidades oficiais de fornecedores. Evolua o conhecimento do projeto com fontes e decisões registradas.",
+    "developerName": "ILIA",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use o ILIA para iniciar uma demanda no contexto TKE.",
+      "Use o ILIA para refinar este RD020.",
+      "Use o ILIA para atualizar o contexto do cliente com este aprendizado."
+    ],
+    "composerIcon": "./assets/ilia-icon.png",
+    "logo": "./assets/ilia-icon.png",
+    "brandColor": "#8331A7"
+  }
+}

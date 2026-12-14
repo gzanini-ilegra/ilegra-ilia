@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "client_id": "tke",
+  "guide": {
+    "path": "standards/guia-resumo.md",
+    "version": "1.0",
+    "authority": "summary_of_target_standard",
+    "validation_notes": "Preservar itens em validação no guia"
+  },
+  "documents": [
+    {
+      "id": "Fluxo parte 2 - Da sprint à publicação",
+      "kind": "reference",
+      "path": "sources/Fluxo parte 2 - Da sprint à publicação.pdf",
+      "sha256": "3521b23ff570a051314e9e85a56674c4f4c396e875ebbaabceafb20f37203111",
+      "status": "reference"
+    },
+    {
+      "id": "Project_Name - TKE RD020 - New Template 2026",
+      "kind": "reference",
+      "path": "sources/Project_Name - TKE RD020 - New Template 2026.docx",
+      "sha256": "0d592ff0cbc81dad2f2f80029250c124c5a298105fffa3660aad51054a769b2b",
+      "status": "reference"
+    },
+    {
+      "id": "alteracao_de_carga",
+      "kind": "decision",
+      "path": "decisions/alteracao-de-carga.md",
+      "status": "user_declared",
+      "version": "2026-11-10"
+    },
+    {
+      "id": "adf_somente_ingestao",
+      "kind": "decision",
+      "path": "decisions/adf-somente-ingestao.md",
+      "status": "user_declared",
+      "version": "2026-11-09"
+    },
+    {
+      "id": "conjuntos_de_dados_parametrizados",
+      "kind": "research",
+      "path": "architecture/conjuntos-de-dados-parametrizados.md",
+      "status": "metadata_verified_and_user_declared",
+      "version": "2026-11-08"
+    },
+    {
+      "id": "fluxo_entrega_devops",
+      "kind": "decision",
+      "path": "decisions/fluxo-entrega-devops.md",
+      "status": "user_declared",
+      "version": "2026-11-13"
+    },
+    {
+      "id": "gus_ingestao_arquivos",
+      "kind": "research",
+      "path": "architecture/gus-ingestao-arquivos.md",
+      "status": "metadata_verified_and_user_declared",
+      "version": "2026-11-06"
+    },
+    {
+      "id": "padroes_carga_incremental",
+      "kind": "research",
+      "path": "architecture/padroes-carga-incremental.md",
+      "status": "evidence_and_proposal",
+      "version": "2026-11-08"
+    },
+    {
+      "id": "branch_adf_a_partir_da_main",
+      "kind": "decision",
+      "path": "decisions/branch-adf-a-partir-da-main.md",
+      "status": "declared",
+      "version": "2026-11-13"
+    }
+  ],
+  "decisions": "decisions/registro.md"
+}

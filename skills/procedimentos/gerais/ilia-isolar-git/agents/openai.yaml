@@ -1,0 +1,4 @@
+interface:
+  display_name: "Isolar trabalho com Git worktrees"
+  short_description: "Prepare isolamento Git por branch/worktree para mudanças conc."
+  default_prompt: "Use $ilia-isolar-git para isolar trabalho com git worktrees."

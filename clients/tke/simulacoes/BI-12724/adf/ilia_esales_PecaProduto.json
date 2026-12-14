@@ -1,0 +1,89 @@
+{
+  "name": "ilia_esales_PecaProduto",
+  "properties": {
+    "description": "ILIA POC (simulação BI-12724). Carga Full/incremental de dbo.pecaproduto (ESALES_QA) para a pasta ilia/ dos containers do datalakeqa01. Sem trigger.",
+    "folder": { "name": "ilia" },
+    "annotations": ["ilia-poc"],
+    "variables": { "watermark": { "type": "String", "defaultValue": "" } },
+    "activities": [
+      {
+        "name": "Existe watermark",
+        "type": "GetMetadata",
+        "policy": { "timeout": "0.00:05:00", "retry": 0 },
+        "typeProperties": {
+          "dataset": { "referenceName": "ADLS_JSON_QA", "type": "DatasetReference",
+            "parameters": { "Container": "05-system", "Folder": "ilia/watermark", "File": "esales_pecaproduto.json", "Encoding": "UTF-8" } },
+          "fieldList": ["exists"]
+        }
+      },
+      {
+        "name": "Se houver watermark",
+        "type": "IfCondition",
+        "dependsOn": [ { "activity": "Existe watermark", "dependencyConditions": ["Succeeded"] } ],
+        "typeProperties": {
+          "expression": { "value": "@activity('Existe watermark').output.exists", "type": "Expression" },
+          "ifTrueActivities": [
+            {
+              "name": "Ler watermark",
+              "type": "Lookup",
+              "policy": { "timeout": "0.00:05:00", "retry": 0 },
+              "typeProperties": {
+                "source": { "type": "JsonSource", "storeSettings": { "type": "AzureBlobFSReadSettings" } },
+                "dataset": { "referenceName": "ADLS_JSON_QA", "type": "DatasetReference",
+                  "parameters": { "Container": "05-system", "Folder": "ilia/watermark", "File": "esales_pecaproduto.json", "Encoding": "UTF-8" } },
+                "firstRowOnly": true
+              }
+            },
+            {
+              "name": "Guardar watermark",
+              "type": "SetVariable",
+              "dependsOn": [ { "activity": "Ler watermark", "dependencyConditions": ["Succeeded"] } ],
+              "typeProperties": { "variableName": "watermark",
+                "value": { "value": "@coalesce(activity('Ler watermark').output.firstRow.watermark, '')", "type": "Expression" } }
+            }
+          ]
+        }
+      },
+      {
+        "name": "Copiar para landing",
+        "type": "Copy",
+        "dependsOn": [ { "activity": "Se houver watermark", "dependencyConditions": ["Succeeded"] } ],
+        "policy": { "timeout": "0.02:00:00", "retry": 1, "retryIntervalInSeconds": 60 },
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "sqlReaderQuery": { "value": "@if(empty(variables('watermark')), 'SELECT * FROM dbo.pecaproduto', concat('SELECT * FROM dbo.pecaproduto WHERE COALESCE(dataAtualizacao, dataCriacaoObjeto) >= ''', variables('watermark'), ''''))", "type": "Expression" },
+            "queryTimeout": "01:00:00"
+          },
+          "sink": { "type": "ParquetSink", "storeSettings": { "type": "AzureBlobFSWriteSettings" } },
+          "enableStaging": false
+        },
+        "inputs": [ { "referenceName": "ilia_ds_esales_qa_sql", "type": "DatasetReference" } ],
+        "outputs": [ { "referenceName": "ilia_ds_qa_parquet", "type": "DatasetReference",
+          "parameters": { "Container": "01-landing", "Path": "@concat('ilia/esales/pecaproduto/run_id=', pipeline().RunId)", "Filename": "pecaproduto.parquet" } } ]
+      },
+      {
+        "name": "Staging",
+        "type": "DatabricksNotebook",
+        "dependsOn": [ { "activity": "Copiar para landing", "dependencyConditions": ["Succeeded"] } ],
+        "policy": { "timeout": "0.01:00:00", "retry": 0 },
+        "linkedServiceName": { "referenceName": "Databricks_TKE", "type": "LinkedServiceReference" },
+        "typeProperties": {
+          "notebookPath": "/Users/gabriel.zanini@ilegra.com/ilia/ilia_esales_pecaproduto_staging",
+          "baseParameters": { "conta": "datalakeqa01", "run_id": { "value": "@pipeline().RunId", "type": "Expression" }, "chave": "id" }
+        }
+      },
+      {
+        "name": "Curated",
+        "type": "DatabricksNotebook",
+        "dependsOn": [ { "activity": "Staging", "dependencyConditions": ["Succeeded"] } ],
+        "policy": { "timeout": "0.01:00:00", "retry": 0 },
+        "linkedServiceName": { "referenceName": "Databricks_TKE", "type": "LinkedServiceReference" },
+        "typeProperties": {
+          "notebookPath": "/Users/gabriel.zanini@ilegra.com/ilia/ilia_esales_pecaproduto_curated",
+          "baseParameters": { "conta": "datalakeqa01", "run_id": { "value": "@pipeline().RunId", "type": "Expression" }, "chave": "id" }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+# Habilitação do pacote no projeto. Não altera modelos ou permissões.
+[plugins."ilia@ilia-local"]
+enabled = true

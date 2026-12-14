@@ -1,0 +1,4 @@
+interface:
+  display_name: "Validar critérios e revisar mudanças"
+  short_description: "Valide o que foi implementado contra critérios e evidências."
+  default_prompt: "Use $ilia-validar-entrega para validar critérios e revisar mudanças."

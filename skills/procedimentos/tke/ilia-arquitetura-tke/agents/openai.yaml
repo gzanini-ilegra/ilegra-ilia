@@ -1,0 +1,6 @@
+interface:
+  display_name: "ILIA Arquitetura TKE"
+  short_description: "Aplicar padrões e contratos da arquitetura TKE"
+  default_prompt: "Use $ilia-arquitetura-tke para planejar esta solução conforme o guia do cliente."
+policy:
+  allow_implicit_invocation: true

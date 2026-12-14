@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "client_id": "tke",
+  "notice": "Identificadores documentados; nenhum acesso atual ou execução é implícito.",
+  "azure": {
+    "tenant_id": "90b8a405-f80e-44c7-91be-18489eeb6653",
+    "subscription_id": "37833977-5ed7-4c25-bdf3-9a1a791d33fa",
+    "factory": "DataFactory-tk",
+    "databricks_workspace": "DataBricks-TKE",
+    "synapse_workspace": "tke-synapse-analytics"
+  },
+  "external_tenant_id": "84d9a216-e285-4aac-b163-0dfd0c074546",
+  "storage": {
+    "qa": "datalakeqa01",
+    "prod": "datalakeproduction01"
+  },
+  "selected_profiles": {
+    "azure": null,
+    "databricks": null
+  },
+  "cluster": {
+    "count_declared": 1,
+    "selected_id": null,
+    "execution_authorized": false
+  },
+  "mounts": {
+    "mapping_required": true,
+    "bindings": []
+  }
+}

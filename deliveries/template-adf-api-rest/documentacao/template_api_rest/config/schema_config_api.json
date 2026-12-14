@@ -1,0 +1,646 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "schema_config_api.json",
+  "title": "Config de consumo de API REST (template pl_api_rest_orquestrador)",
+  "description": "Arquivo em 05-system/pipeline_config/<nome da pipeline>.json. Contem apenas referencias a segredos (nome do segredo e URL do cofre), nunca valores.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "versao_config",
+    "sistema",
+    "base_url",
+    "autenticacao",
+    "landing",
+    "paralelismo",
+    "endpoints"
+  ],
+  "properties": {
+    "exemplo": {
+      "type": "boolean",
+      "description": "true somente em arquivos de exemplo."
+    },
+    "versao_config": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "sistema": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Identificador do sistema de origem em snake_case; entra no caminho da landing."
+    },
+    "base_url": {
+      "type": "string",
+      "pattern": "^https://",
+      "description": "URL base da API (somente HTTPS). Concatenada com caminho_relativo de cada endpoint."
+    },
+    "autenticacao": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tipo",
+        "key_vault_url",
+        "segredo_nome",
+        "cabecalho_nome",
+        "cabecalho_prefixo",
+        "token_login"
+      ],
+      "properties": {
+        "tipo": {
+          "enum": [
+            "nenhuma",
+            "header_key_vault",
+            "token_login"
+          ]
+        },
+        "key_vault_url": {
+          "type": "string",
+          "pattern": "^$|^https://[A-Za-z0-9<>_-]+\\.vault\\.azure\\.net$",
+          "description": "Somente https://<cofre>.vault.azure.net, sem caminho."
+        },
+        "segredo_nome": {
+          "type": "string",
+          "pattern": "^$|^[A-Za-z0-9<>_-]+$"
+        },
+        "cabecalho_nome": {
+          "type": "string",
+          "pattern": "^$|^[A-Za-z0-9-]+$"
+        },
+        "cabecalho_prefixo": {
+          "type": "string"
+        },
+        "token_login": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "url",
+            "corpo_modelo",
+            "segredos",
+            "campo_token"
+          ],
+          "description": "Login que devolve um token (ex.: POST usuario/senha/client-id -> access_token). Use valores vazios e segredos [] quando tipo != token_login. O token vai no cabecalho cabecalho_nome com cabecalho_prefixo; cada lote de detalhe faz login de novo.",
+          "properties": {
+            "url": {
+              "type": "string",
+              "pattern": "^$|^https://",
+              "description": "URL absoluta do login (pode ser outro host que base_url)."
+            },
+            "corpo_modelo": {
+              "type": "string",
+              "description": "Corpo JSON do POST de login com placeholders {placeholder} substituidos pelos segredos (valor escapado para string JSON). Nunca coloque valor de segredo aqui."
+            },
+            "segredos": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "placeholder",
+                  "segredo_nome"
+                ],
+                "properties": {
+                  "placeholder": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]*$"
+                  },
+                  "segredo_nome": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9<>_-]+$"
+                  }
+                }
+              }
+            },
+            "campo_token": {
+              "type": "string",
+              "pattern": "^$|^[A-Za-z0-9_]+$",
+              "description": "Campo de primeiro nivel da resposta do login com o token (ex.: access_token)."
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "tipo": {
+                "const": "header_key_vault"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "key_vault_url": {
+                "minLength": 1
+              },
+              "segredo_nome": {
+                "minLength": 1
+              },
+              "cabecalho_nome": {
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "tipo": {
+                "const": "token_login"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "key_vault_url": {
+                "minLength": 1
+              },
+              "cabecalho_nome": {
+                "minLength": 1
+              },
+              "token_login": {
+                "properties": {
+                  "url": {
+                    "minLength": 1
+                  },
+                  "corpo_modelo": {
+                    "minLength": 1
+                  },
+                  "segredos": {
+                    "minItems": 1
+                  },
+                  "campo_token": {
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "description": "Todos os campos sao obrigatorios (o ADF avalia expressoes dos dois ramos de if()); use string vazia quando tipo = nenhuma."
+    },
+    "landing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "container",
+        "raiz",
+        "padrao_arquivo_json"
+      ],
+      "properties": {
+        "container": {
+          "type": "string",
+          "const": "01-landing"
+        },
+        "raiz": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*(/[a-z][a-z0-9_]*)*$"
+        },
+        "padrao_arquivo_json": {
+          "enum": [
+            "setOfObjects",
+            "arrayOfObjects"
+          ]
+        }
+      }
+    },
+    "paralelismo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "modo"
+      ],
+      "properties": {
+        "modo": {
+          "enum": [
+            "sequencial",
+            "paralelo_baixo",
+            "paralelo_medio",
+            "paralelo_alto"
+          ]
+        }
+      }
+    },
+    "endpoints": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/endpoint"
+      }
+    }
+  },
+  "definitions": {
+    "timespan": {
+      "type": "string",
+      "pattern": "^[0-9]{2}:[0-9]{2}:[0-9]{2}$"
+    },
+    "condicao_fim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "caminho",
+        "operador"
+      ],
+      "properties": {
+        "caminho": {
+          "type": "string",
+          "pattern": "^$|^(\\$|headers)\\.[^\"\\\\\\s]+$",
+          "description": "Vazio = sem EndCondition (so para next_link_corpo e cursor)."
+        },
+        "operador": {
+          "type": "string",
+          "pattern": "^$|^(Empty|NonExist|Exist|Const:[^\"\\\\]+)$"
+        }
+      }
+    },
+    "endpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nome",
+        "ativo",
+        "caminho_relativo",
+        "metodo",
+        "post_idempotente",
+        "corpo_requisicao",
+        "cabecalhos",
+        "paginacao",
+        "limites",
+        "validacao",
+        "staging",
+        "detalhe"
+      ],
+      "properties": {
+        "nome": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "ativo": {
+          "type": "boolean"
+        },
+        "caminho_relativo": {
+          "type": "string",
+          "pattern": "^/",
+          "description": "Caminho + query. Placeholders: {janela_inicio}, {janela_fim}, {data_referencia}, {offset}, {pagina}."
+        },
+        "metodo": {
+          "enum": [
+            "GET",
+            "POST"
+          ]
+        },
+        "corpo_requisicao": {
+          "type": "string",
+          "description": "Usado somente em POST; use string vazia em GET."
+        },
+        "cabecalhos": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Cabecalhos nao secretos. Segredos vao por autenticacao."
+        },
+        "paginacao": {
+          "type": "object",
+          "required": [
+            "tipo"
+          ],
+          "properties": {
+            "tipo": {
+              "enum": [
+                "sem_paginacao",
+                "link_header_rfc5988",
+                "next_link_corpo",
+                "next_link_header",
+                "offset_limit",
+                "numero_pagina",
+                "cursor"
+              ]
+            },
+            "campo_proximo": {
+              "type": "string",
+              "pattern": "^\\$\\.[^\"\\\\\\s]+$"
+            },
+            "header_proximo": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9-]+$"
+            },
+            "offset_inicial": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "pagina_inicial": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "condicao_fim": {
+              "$ref": "#/definitions/condicao_fim"
+            },
+            "parametro_cursor": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.-]+$"
+            },
+            "campo_cursor_corpo": {
+              "type": "string",
+              "pattern": "^\\$\\.[^\"\\\\\\s]+$"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "tipo": {
+                    "const": "next_link_corpo"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "campo_proximo",
+                  "condicao_fim"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "tipo": {
+                    "const": "next_link_header"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "header_proximo"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "tipo": {
+                    "const": "offset_limit"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "offset_inicial",
+                  "condicao_fim"
+                ],
+                "properties": {
+                  "condicao_fim": {
+                    "properties": {
+                      "caminho": {
+                        "minLength": 1
+                      },
+                      "operador": {
+                        "minLength": 1
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "tipo": {
+                    "const": "numero_pagina"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "pagina_inicial",
+                  "condicao_fim"
+                ],
+                "properties": {
+                  "condicao_fim": {
+                    "properties": {
+                      "caminho": {
+                        "minLength": 1
+                      },
+                      "operador": {
+                        "minLength": 1
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "tipo": {
+                    "const": "cursor"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "parametro_cursor",
+                  "campo_cursor_corpo",
+                  "condicao_fim"
+                ]
+              }
+            }
+          ]
+        },
+        "limites": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "intervalo_requisicoes",
+            "timeout_requisicao",
+            "max_requisicoes",
+            "itens_por_pagina",
+            "rowscopied_representa"
+          ],
+          "properties": {
+            "intervalo_requisicoes": {
+              "$ref": "#/definitions/timespan"
+            },
+            "timeout_requisicao": {
+              "$ref": "#/definitions/timespan"
+            },
+            "max_requisicoes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "itens_por_pagina": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Tamanho da pagina. Alimenta {limite} na URL, o passo do offset_limit e a heuristica de truncamento."
+            },
+            "rowscopied_representa": {
+              "enum": [
+                "paginas",
+                "itens"
+              ],
+              "description": "HIPOTESE de QA: o que rowsCopied conta no Copy REST->JSON sem mapping (documentos/paginas ou itens). Usado so na heuristica de truncamento."
+            }
+          }
+        },
+        "validacao": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "exigir_resposta",
+            "metrica",
+            "minimo"
+          ],
+          "properties": {
+            "exigir_resposta": {
+              "type": "boolean",
+              "description": "Exige que a resposta tenha volume minimo (documentos/bytes). Minimo por item e regra do notebook de staging."
+            },
+            "metrica": {
+              "enum": [
+                "dataWritten",
+                "rowsCopied",
+                "dataRead"
+              ],
+              "description": "Metrica do output do Copy. dataWritten = bytes; rowsCopied = documentos ou itens (ver rowscopied_representa). Precisa existir no output, senao falha."
+            },
+            "minimo": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "staging": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "executar",
+            "notebook_path"
+          ],
+          "properties": {
+            "executar": {
+              "type": "boolean"
+            },
+            "notebook_path": {
+              "type": "string",
+              "pattern": "^/"
+            }
+          }
+        },
+        "post_idempotente": {
+          "type": "boolean",
+          "description": "POST so e aceito com true (requisicao sem efeito colateral; retry e reexecucao seguros). Use false em GET."
+        },
+        "detalhe": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ativo",
+            "base_url",
+            "caminho_relativo",
+            "caminho_lista",
+            "campo_id",
+            "cabecalhos",
+            "tamanho_lote",
+            "max_itens",
+            "paralelismo",
+            "timeout_requisicao",
+            "intervalo_requisicoes"
+          ],
+          "description": "Busca de detalhe por id: le a resposta do endpoint gravada na landing, pega campo_id de cada item e chama caminho_relativo com {id}. Grava um JSON por id em <diretorio do endpoint>/detalhe/lote=N/. Com ativo=false os demais campos ficam com valores neutros.",
+          "properties": {
+            "ativo": {
+              "type": "boolean"
+            },
+            "base_url": {
+              "type": "string",
+              "pattern": "^$|^https://",
+              "description": "Vazio = base_url do config."
+            },
+            "caminho_relativo": {
+              "type": "string",
+              "pattern": "^$|^/",
+              "description": "Caminho com {id} (ex.: /{id}/propostaCompleta)."
+            },
+            "caminho_lista": {
+              "type": "string",
+              "pattern": "^$|^[A-Za-z0-9_]+$",
+              "description": "Vazio = a resposta e um array de itens (Lookup limitado a 5000 linhas; atingir 5000 falha). Senao, campo de primeiro nivel do objeto que contem o array."
+            },
+            "campo_id": {
+              "type": "string",
+              "pattern": "^$|^[A-Za-z0-9_]+$"
+            },
+            "cabecalhos": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "tamanho_lote": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Ids por lote; cada lote faz login de novo. Escolha para que o lote termine antes de o token vencer."
+            },
+            "max_itens": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Acima disso a execucao falha (protecao contra janela inesperadamente grande)."
+            },
+            "paralelismo": {
+              "enum": [
+                "sequencial",
+                "paralelo_baixo",
+                "paralelo_medio",
+                "paralelo_alto"
+              ]
+            },
+            "timeout_requisicao": {
+              "$ref": "#/definitions/timespan"
+            },
+            "intervalo_requisicoes": {
+              "$ref": "#/definitions/timespan"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "ativo": {
+                    "const": true
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "caminho_relativo": {
+                    "pattern": "\\{id\\}"
+                  },
+                  "campo_id": {
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "metodo": {
+                "const": "POST"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "post_idempotente": {
+                "const": true
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

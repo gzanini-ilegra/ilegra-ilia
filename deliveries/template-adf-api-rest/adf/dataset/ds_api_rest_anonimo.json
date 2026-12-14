@@ -1,0 +1,34 @@
+{
+  "name": "ds_api_rest_anonimo",
+  "properties": {
+    "folder": {
+      "name": "Templates/API REST"
+    },
+    "type": "RestResource",
+    "annotations": [
+      "template_api_rest"
+    ],
+    "linkedServiceName": {
+      "referenceName": "ls_api_rest_anonimo",
+      "type": "LinkedServiceReference",
+      "parameters": {
+        "base_url": "@dataset().base_url"
+      }
+    },
+    "parameters": {
+      "base_url": {
+        "type": "String"
+      },
+      "url_relativa": {
+        "type": "String"
+      }
+    },
+    "typeProperties": {
+      "relativeUrl": {
+        "value": "@dataset().url_relativa",
+        "type": "Expression"
+      }
+    },
+    "schema": []
+  }
+}

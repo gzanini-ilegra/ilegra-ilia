@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "skills": [
+    {
+      "name": "azure-blob-storage",
+      "category": "generalista",
+      "client": null,
+      "source_entrypoint": "skills/generalistas/azure-blob-storage/SKILL.md",
+      "distribution_entrypoint": "skills/azure-blob-storage/SKILL.md"
+    },
+    {
+      "name": "azure-data-factory",
+      "category": "generalista",
+      "client": null,
+      "source_entrypoint": "skills/generalistas/azure-data-factory/SKILL.md",
+      "distribution_entrypoint": "skills/azure-data-factory/SKILL.md"
+    },
+    {
+      "name": "azure-databricks",
+      "category": "generalista",
+      "client": null,
+      "source_entrypoint": "skills/generalistas/azure-databricks/SKILL.md",
+      "distribution_entrypoint": "skills/azure-databricks/SKILL.md"
+    },
+    {
+      "name": "azure-devops",
+      "category": "generalista",
+      "client": null,
+      "source_entrypoint": "skills/generalistas/azure-devops/SKILL.md",
+      "distribution_entrypoint": "skills/azure-devops/SKILL.md"
+    },
+    {
+      "name": "azure-files",
+      "category": "generalista",
+      "client": null,
+      "source_entrypoint": "skills/generalistas/azure-files/SKILL.md",
+      "distribution_entrypoint": "skills/azure-files/SKILL.md"
+    },
+    {
+      "name": "azure-functions",
+      "category": "generalista",
+      "client": null,
+      "source_entrypoint": "skills/generalistas/azure-functions/SKILL.md",
+      "distribution_entrypoint": "skills/azure-functions/SKILL.md"
+    },
+    {
+      "name": "azure-key-vault",
+      "category": "generalista",
+      "client": null,
+      "source_entrypoint": "skills/generalistas/azure-key-vault/SKILL.md",
+      "distribution_entrypoint": "skills/azure-key-vault/SKILL.md"
+    },
+    {
+      "name": "azure-logic-apps",
+      "category": "generalista",
+      "client": null,
+      "source_entrypoint": "skills/generalistas/azure-logic-apps/SKILL.md",
+      "distribution_entrypoint": "skills/azure-logic-apps/SKILL.md"
+    },
+    {
+      "name": "azure-pipelines",
+      "category": "generalista",
+      "client": null,
+      "source_entrypoint": "skills/generalistas/azure-pipelines/SKILL.md",
+      "distribution_entrypoint": "skills/azure-pipelines/SKILL.md"
+    },
+    {
+      "name": "azure-private-link",
+      "category": "generalista",
+      "client": null,
+      "source_entrypoint": "skills/generalistas/azure-private-link/SKILL.md",
+      "distribution_entrypoint": "skills/azure-private-link/SKILL.md"
+    },
+    {
+      "name": "azure-rbac",
+      "category": "generalista",
+      "client": null,
+      "source_entrypoint": "skills/generalistas/azure-rbac/SKILL.md",
+      "distribution_entrypoint": "skills/azure-rbac/SKILL.md"
+    },
+    {
+      "name": "azure-repos",
+      "category": "generalista",
+      "client": null,
+      "source_entrypoint": "skills/generalistas/azure-repos/SKILL.md",
+      "distribution_entrypoint": "skills/azure-repos/SKILL.md"
+    },
+    {
+      "name": "azure-storage",
+      "category": "generalista",
+      "client": null,
+      "source_entrypoint": "skills/generalistas/azure-storage/SKILL.md",
+      "distribution_entrypoint": "skills/azure-storage/SKILL.md"
+    },
+    {
+      "name": "azure-synapse-analytics",
+      "category": "generalista",
+      "client": null,
+      "source_entrypoint": "skills/generalistas/azure-synapse-analytics/SKILL.md",
+      "distribution_entrypoint": "skills/azure-synapse-analytics/SKILL.md"
+    },
+    {
+      "name": "azure-virtual-network",
+      "category": "generalista",
+      "client": null,
+      "source_entrypoint": "skills/generalistas/azure-virtual-network/SKILL.md",
+      "distribution_entrypoint": "skills/azure-virtual-network/SKILL.md"
+    },
+    {
+      "name": "databricks-core",
+      "category": "generalista",
+      "client": null,
+      "source_entrypoint": "skills/generalistas/databricks-core/SKILL.md",
+      "distribution_entrypoint": "skills/databricks-core/SKILL.md"
+    },
+    {
+      "name": "databricks-dbsql",
+      "category": "generalista",
+      "client": null,
+      "source_entrypoint": "skills/generalistas/databricks-dbsql/SKILL.md",
+      "distribution_entrypoint": "skills/databricks-dbsql/SKILL.md"
+    },
+    {
+      "name": "databricks-docs",
+      "category": "generalista",
+      "client": null,
+      "source_entrypoint": "skills/generalistas/databricks-docs/SKILL.md",
+      "distribution_entrypoint": "skills/databricks-docs/SKILL.md"
+    },
+    {
+      "name": "databricks-python-sdk",
+      "category": "generalista",
+      "client": null,
+      "source_entrypoint": "skills/generalistas/databricks-python-sdk/SKILL.md",
+      "distribution_entrypoint": "skills/databricks-python-sdk/SKILL.md"
+    },
+    {
+      "name": "databricks-spark-structured-streaming",
+      "category": "generalista",
+      "client": null,
+      "source_entrypoint": "skills/generalistas/databricks-spark-structured-streaming/SKILL.md",
+      "distribution_entrypoint": "skills/databricks-spark-structured-streaming/SKILL.md"
+    },
+    {
+      "name": "databricks-unity-catalog",
+      "category": "generalista",
+      "client": null,
+      "source_entrypoint": "skills/generalistas/databricks-unity-catalog/SKILL.md",
+      "distribution_entrypoint": "skills/databricks-unity-catalog/SKILL.md"
+    },
+    {
+      "name": "dispatching-parallel-agents",
+      "category": "metodologia_terceiro",
+      "client": null,
+      "source_entrypoint": "skills/generalistas/dispatching-parallel-agents/SKILL.md",
+      "distribution_entrypoint": "skills/dispatching-parallel-agents/SKILL.md"
+    },
+    {
+      "name": "ilia",
+      "category": "coordenacao",
+      "client": null,
+      "source_entrypoint": "skills/coordenacao/ilia/SKILL.md",
+      "distribution_entrypoint": "skills/ilia/SKILL.md"
+    },
+    {
+      "name": "ilia-arquitetura-tke",
+      "category": "procedimento_cliente",
+      "client": "tke",
+      "source_entrypoint": "skills/procedimentos/tke/ilia-arquitetura-tke/SKILL.md",
+      "distribution_entrypoint": "skills/ilia-arquitetura-tke/SKILL.md"
+    },
+    {
+      "name": "ilia-conduzir-sdd",
+      "category": "procedimento_geral",
+      "client": null,
+      "source_entrypoint": "skills/procedimentos/gerais/ilia-conduzir-sdd/SKILL.md",
+      "distribution_entrypoint": "skills/ilia-conduzir-sdd/SKILL.md"
+    },
+    {
+      "name": "ilia-coordenar-tarefas",
+      "category": "procedimento_geral",
+      "client": null,
+      "source_entrypoint": "skills/procedimentos/gerais/ilia-coordenar-tarefas/SKILL.md",
+      "distribution_entrypoint": "skills/ilia-coordenar-tarefas/SKILL.md"
+    },
+    {
+      "name": "ilia-alterar-carga-tke",
+      "category": "procedimento_cliente",
+      "client": "tke",
+      "source_entrypoint": "skills/procedimentos/tke/ilia-alterar-carga-tke/SKILL.md",
+      "distribution_entrypoint": "skills/ilia-alterar-carga-tke/SKILL.md"
+    },
+    {
+      "name": "ilia-engenharia-tke",
+      "category": "procedimento_cliente",
+      "client": "tke",
+      "source_entrypoint": "skills/procedimentos/tke/ilia-engenharia-tke/SKILL.md",
+      "distribution_entrypoint": "skills/ilia-engenharia-tke/SKILL.md"
+    },
+    {
+      "name": "ilia-evoluir-contexto",
+      "category": "procedimento_cliente",
+      "client": "tke",
+      "source_entrypoint": "skills/procedimentos/tke/ilia-evoluir-contexto/SKILL.md",
+      "distribution_entrypoint": "skills/ilia-evoluir-contexto/SKILL.md"
+    },
+    {
+      "name": "ilia-guiar-demanda",
+      "category": "procedimento_geral",
+      "client": null,
+      "source_entrypoint": "skills/procedimentos/gerais/ilia-guiar-demanda/SKILL.md",
+      "distribution_entrypoint": "skills/ilia-guiar-demanda/SKILL.md"
+    },
+    {
+      "name": "ilia-investigar-falhas",
+      "category": "procedimento_geral",
+      "client": null,
+      "source_entrypoint": "skills/procedimentos/gerais/ilia-investigar-falhas/SKILL.md",
+      "distribution_entrypoint": "skills/ilia-investigar-falhas/SKILL.md"
+    },
+    {
+      "name": "ilia-isolar-git",
+      "category": "procedimento_geral",
+      "client": null,
+      "source_entrypoint": "skills/procedimentos/gerais/ilia-isolar-git/SKILL.md",
+      "distribution_entrypoint": "skills/ilia-isolar-git/SKILL.md"
+    },
+    {
+      "name": "ilia-planejar-sprint",
+      "category": "procedimento_geral",
+      "client": null,
+      "source_entrypoint": "skills/procedimentos/gerais/ilia-planejar-sprint/SKILL.md",
+      "distribution_entrypoint": "skills/ilia-planejar-sprint/SKILL.md"
+    },
+    {
+      "name": "ilia-pr-wiki-devops",
+      "category": "procedimento_geral",
+      "client": null,
+      "source_entrypoint": "skills/procedimentos/gerais/ilia-pr-wiki-devops/SKILL.md",
+      "distribution_entrypoint": "skills/ilia-pr-wiki-devops/SKILL.md"
+    },
+    {
+      "name": "ilia-refinar-rd020",
+      "category": "procedimento_cliente",
+      "client": "tke",
+      "source_entrypoint": "skills/procedimentos/tke/ilia-refinar-rd020/SKILL.md",
+      "distribution_entrypoint": "skills/ilia-refinar-rd020/SKILL.md"
+    },
+    {
+      "name": "ilia-testar-por-risco",
+      "category": "procedimento_geral",
+      "client": null,
+      "source_entrypoint": "skills/procedimentos/gerais/ilia-testar-por-risco/SKILL.md",
+      "distribution_entrypoint": "skills/ilia-testar-por-risco/SKILL.md"
+    },
+    {
+      "name": "ilia-validar-entrega",
+      "category": "procedimento_geral",
+      "client": null,
+      "source_entrypoint": "skills/procedimentos/gerais/ilia-validar-entrega/SKILL.md",
+      "distribution_entrypoint": "skills/ilia-validar-entrega/SKILL.md"
+    },
+    {
+      "name": "databricks-pyspark-batch",
+      "category": "generalista_curada",
+      "client": null,
+      "source_entrypoint": "skills/generalistas/databricks-pyspark-batch/SKILL.md",
+      "distribution_entrypoint": "skills/databricks-pyspark-batch/SKILL.md"
+    },
+    {
+      "name": "adf-authoring",
+      "category": "generalista_curada",
+      "client": null,
+      "source_entrypoint": "skills/generalistas/adf-authoring/SKILL.md",
+      "distribution_entrypoint": "skills/adf-authoring/SKILL.md"
+    },
+    {
+      "name": "synapse-serverless-sql",
+      "category": "generalista_curada",
+      "client": null,
+      "source_entrypoint": "skills/generalistas/synapse-serverless-sql/SKILL.md",
+      "distribution_entrypoint": "skills/synapse-serverless-sql/SKILL.md"
+    }
+  ]
+}

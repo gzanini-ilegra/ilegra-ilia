@@ -1,0 +1,4 @@
+interface:
+  display_name: "Planejar e executar por especificação"
+  short_description: "Conduza SDD: esclarecer especificação, mapear critérios para."
+  default_prompt: "Use $ilia-conduzir-sdd para planejar e executar por especificação."

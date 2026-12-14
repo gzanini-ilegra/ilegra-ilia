@@ -1,0 +1,38 @@
+{
+  "name": "ds_api_rest_msi",
+  "properties": {
+    "folder": {
+      "name": "Templates/API REST"
+    },
+    "type": "RestResource",
+    "annotations": [
+      "template_api_rest"
+    ],
+    "linkedServiceName": {
+      "referenceName": "ls_api_rest_msi",
+      "type": "LinkedServiceReference",
+      "parameters": {
+        "base_url": "@dataset().base_url",
+        "aad_resource_id": "@dataset().aad_resource_id"
+      }
+    },
+    "parameters": {
+      "base_url": {
+        "type": "String"
+      },
+      "url_relativa": {
+        "type": "String"
+      },
+      "aad_resource_id": {
+        "type": "String"
+      }
+    },
+    "typeProperties": {
+      "relativeUrl": {
+        "value": "@dataset().url_relativa",
+        "type": "Expression"
+      }
+    },
+    "schema": []
+  }
+}
