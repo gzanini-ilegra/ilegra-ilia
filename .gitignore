@@ -1,0 +1,10 @@
+.env
+.env.*
+.azure/
+.databrickscfg
+*.token
+*.key
+*.pfx
+*.p12
+__pycache__/
+.venv/

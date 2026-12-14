@@ -1,0 +1,4 @@
+interface:
+  display_name: "ADF Authoring"
+  short_description: "JSON de pipeline, dataset, linked service e trigger do Data Factory"
+  default_prompt: "Use $adf-authoring para escrever ou revisar este pipeline do Data Factory, seus parametros, retry e falha."

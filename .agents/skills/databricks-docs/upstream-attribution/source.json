@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/databricks/databricks-agent-skills",
+  "source_path": "plugins/databricks/codex/skills/databricks-docs",
+  "revision": "11e8e824becc0b4fdcbcb97d3ae5fcf716c320da",
+  "modified_upstream_files": true
+}
