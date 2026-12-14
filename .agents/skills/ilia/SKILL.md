@@ -6,7 +6,7 @@ description: Coordene engenharia de dados com Databricks, Synapse, Azure Data Fa
 
 # ILIA Engenharia de Dados
 
-Leia o [README](../../../README.md) e selecione as habilidades para a demanda.
+Leia o [README](../../../README.md) e selecione as habilidades para a demanda. Para a TKE, carregue ilia-tke antes de recomendar arquitetura, mudanças de carga ou etapas de entrega.
 
 - Requisitos e critérios de aceite: ilia-refinar-rd020.
 - Contratos, plano técnico e evidências: ilia-conduzir-sdd.
